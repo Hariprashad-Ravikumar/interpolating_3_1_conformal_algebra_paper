@@ -87,7 +87,7 @@ which can be understood as an inversion of $x^\mu$, followed by a translation by
  \left[P_{{\rho}},M_{{\mu}{\nu}}\right]&=i\left(g_{{\rho}{\mu}}P_{{\nu}}-g_{{\rho}{\nu}}P_{{\mu}}\right);\nonumber\\
  \left[\mathfrak{K}_{{\rho}},M_{{\mu}{\nu}}\right]&=i\left(g_{{\rho}{\mu}}\mathfrak{K}_{{\nu}}-g_{{\rho}{\nu}}\mathfrak{K}_{{\mu}}\right);\nonumber\\
  \left[M_{{\alpha}{\beta}},M_{{\rho}{\sigma}}\right]&=-i\left(g_{{\beta}{\sigma}}M_{{\alpha}{\rho}}-g_{{\beta}{\rho}}M_{{\alpha}{\sigma}}\right.\nonumber\\
- &\qquad\left.+g_{{\alpha}{\rho}}M_{{\beta}{\sigma}}-g_{{\alpha}{\sigma}}M_{{\beta}{\rho}}\right);\nonumber\\
+ &\qquad\left.{}+g_{{\alpha}{\rho}}M_{{\beta}{\sigma}}-g_{{\alpha}{\sigma}}M_{{\beta}{\rho}}\right);\nonumber\\
  \left[\mathfrak{K}_{{\mu}},P_{{\nu}}\right]&=-2i\left(g_{{\mu}{\nu}}D+M_{{\mu}{\nu}}\right);~\left[D, M_{{\mu}{\nu}}\right]=0.
 \end{align}
 where, $g_{\mu\nu}$ is the metric tensor.
@@ -1238,6 +1238,7 @@ Using the dictionary in Eq.~\eqref{eq:ifd-dirac-dictionary}, the explicit $4\tim
 \end{align*}
 
 
+\interdisplaylinepenalty=10000
 \section{Derivation of the Interpolating-Time Transformations}
 \label{app:interpolating-time-derivations}
 
@@ -1320,10 +1321,10 @@ which is the first entry of Table~\ref{tablexprime}.
 The transformation of the interpolating projective space-time vector by
 $\mathfrak{K}^{\hat{-}}$ is
 \begin{align}
-\begin{pmatrix}
+&\begin{pmatrix}
 X_{-2}'\\ X_{-1}'\\ X_{\hat{+}}'\\ X_1'\\ X_2'\\ X_{\hat{-}}'
 \end{pmatrix}
-&=e^{-ib^{\hat{-}}\mathfrak{K}^{\hat{-}}}
+=e^{-ib^{\hat{-}}\mathfrak{K}^{\hat{-}}}
 \begin{pmatrix}
 X_{-2}\\ X_{-1}\\ X_{\hat{+}}\\ X_1\\ X_2\\ X_{\hat{-}}
 \end{pmatrix}\nonumber\\
@@ -1382,10 +1383,10 @@ x^{\hat{+}\prime}
 The transformation of the interpolating projective space-time vector by
 $P_{\hat{+}}$ is
 \begin{align}
-\begin{pmatrix}
+&\begin{pmatrix}
 X_{-2}'\\ X_{-1}'\\ X_{\hat{+}}'\\ X_1'\\ X_2'\\ X_{\hat{-}}'
 \end{pmatrix}
-&=e^{-ia^{\hat{+}}P_{\hat{+}}}
+=e^{-ia^{\hat{+}}P_{\hat{+}}}
 \begin{pmatrix}
 X_{-2}\\ X_{-1}\\ X_{\hat{+}}\\ X_1\\ X_2\\ X_{\hat{-}}
 \end{pmatrix}\nonumber\\
@@ -1427,10 +1428,10 @@ x^{\hat{+}\prime}
 The transformation of the interpolating projective space-time vector by
 $P_{\hat{-}}$ is
 \begin{align}
-\begin{pmatrix}
+&\begin{pmatrix}
 X_{-2}'\\ X_{-1}'\\ X_{\hat{+}}'\\ X_1'\\ X_2'\\ X_{\hat{-}}'
 \end{pmatrix}
-&=e^{-ia^{\hat{-}}P_{\hat{-}}}
+=e^{-ia^{\hat{-}}P_{\hat{-}}}
 \begin{pmatrix}
 X_{-2}\\ X_{-1}\\ X_{\hat{+}}\\ X_1\\ X_2\\ X_{\hat{-}}
 \end{pmatrix}\nonumber\\
@@ -1669,15 +1670,15 @@ x_{\hat{+}}'&=e^{-\alpha_{\hat{+}}\cos\delta}
 \left[\left(\cosh v+\mathbb{S}\sinh v\right)x_{\hat{+}}
  -\mathbb{C}\sinh v\,x_{\hat{-}}\right], \nonumber\\
 x_{\hat{-}}'&=e^{-\alpha_{\hat{+}}\cos\delta}
-\left[-\mathbb{C}\sinh v\,x_{\hat{+}}
- +\left(\cosh v-\mathbb{S}\sinh v\right)x_{\hat{-}}\right],
+\left[-\mathbb{C}\sinh v\,x_{\hat{+}}\right.\nonumber\\
+&\qquad\left.{}+\left(\cosh v-\mathbb{S}\sinh v\right)x_{\hat{-}}\right],
 \end{align}
 and hence
 \begin{align}
 x^{\hat{+}\prime}
-=e^{-\alpha_{\hat{+}}\cos\delta}
-\left[\left(\cosh v-\mathbb{S}\sinh v\right)x^{\hat{+}}
- +\mathbb{C}\sinh v\,x^{\hat{-}}\right].
+&=e^{-\alpha_{\hat{+}}\cos\delta}
+\left[\left(\cosh v-\mathbb{S}\sinh v\right)x^{\hat{+}}\right.\nonumber\\
+&\qquad\left.{}+\mathbb{C}\sinh v\,x^{\hat{-}}\right].
 \end{align}
 
 
@@ -1722,15 +1723,15 @@ x_{\hat{+}}'&=e^{-\alpha_{\hat{-}}\sin\delta}
 \left[\left(\cosh u-\mathbb{S}\sinh u\right)x_{\hat{+}}
  +\mathbb{C}\sinh u\,x_{\hat{-}}\right], \nonumber\\
 x_{\hat{-}}'&=e^{-\alpha_{\hat{-}}\sin\delta}
-\left[\mathbb{C}\sinh u\,x_{\hat{+}}
- +\left(\cosh u+\mathbb{S}\sinh u\right)x_{\hat{-}}\right].
+\left[\mathbb{C}\sinh u\,x_{\hat{+}}\right.\nonumber\\
+&\qquad\left.{}+\left(\cosh u+\mathbb{S}\sinh u\right)x_{\hat{-}}\right].
 \end{align}
 Raising the index yields
 \begin{align}
 x^{\hat{+}\prime}
-=e^{-\alpha_{\hat{-}}\sin\delta}
-\left[\left(\cosh u+\mathbb{S}\sinh u\right)x^{\hat{+}}
- -\mathbb{C}\sinh u\,x^{\hat{-}}\right].
+&=e^{-\alpha_{\hat{-}}\sin\delta}
+\left[\left(\cosh u+\mathbb{S}\sinh u\right)x^{\hat{+}}\right.\nonumber\\
+&\qquad\left.{}-\mathbb{C}\sinh u\,x^{\hat{-}}\right].
 \end{align}
 
 \subsection{Rotation, Transverse Special Conformal Transformations (SCTs), and Transverse translations}
@@ -1879,10 +1880,10 @@ x^{\hat{+}\prime}
 The transformation of the interpolating projective space-time vector by
 $P_1$ is
 \begin{align}
-\begin{pmatrix}
+&\begin{pmatrix}
 X_{-2}'\\ X_{-1}'\\ X_{\hat{+}}'\\ X_1'\\ X_2'\\ X_{\hat{-}}'
 \end{pmatrix}
-&=e^{-ia^1P_1}
+=e^{-ia^1P_1}
 \begin{pmatrix}
 X_{-2}\\ X_{-1}\\ X_{\hat{+}}\\ X_1\\ X_2\\ X_{\hat{-}}
 \end{pmatrix}\nonumber\\
@@ -1913,10 +1914,10 @@ x^{\hat{+}\prime}&=x^{\hat{+}}.
 The transformation of the interpolating projective space-time vector by
 $P_2$ is
 \begin{align}
-\begin{pmatrix}
+&\begin{pmatrix}
 X_{-2}'\\ X_{-1}'\\ X_{\hat{+}}'\\ X_1'\\ X_2'\\ X_{\hat{-}}'
 \end{pmatrix}
-&=e^{-ia^2P_2}
+=e^{-ia^2P_2}
 \begin{pmatrix}
 X_{-2}\\ X_{-1}\\ X_{\hat{+}}\\ X_1\\ X_2\\ X_{\hat{-}}
 \end{pmatrix}\nonumber\\
@@ -1990,8 +1991,8 @@ Using the interpolating metric to raise the index gives
 \begin{align}
 x^{\hat{+}\prime}
 &=\cosh q_1\,x^{\hat{+}}
- +\frac{\mathbb{S}}{\mathbb{C}}\left(\cosh q_1-1\right)x^{\hat{-}}
- +\frac{\sinh q_1}{\sqrt{\mathbb{C}}}x_1.
+ +\frac{\mathbb{S}}{\mathbb{C}}\left(\cosh q_1-1\right)x^{\hat{-}}\nonumber\\
+&\quad{}+\frac{\sinh q_1}{\sqrt{\mathbb{C}}}x_1.
 \end{align}
 
 \subsubsection{\texorpdfstring{$\mathcal{D}^{\hat{2}}$}{D2}}
@@ -2040,8 +2041,8 @@ and
 \begin{align}
 x^{\hat{+}\prime}
 &=\cosh q_2\,x^{\hat{+}}
- +\frac{\mathbb{S}}{\mathbb{C}}\left(\cosh q_2-1\right)x^{\hat{-}}
- +\frac{\sinh q_2}{\sqrt{\mathbb{C}}}x_2.
+ +\frac{\mathbb{S}}{\mathbb{C}}\left(\cosh q_2-1\right)x^{\hat{-}}\nonumber\\
+&\quad{}+\frac{\sinh q_2}{\sqrt{\mathbb{C}}}x_2.
 \end{align}
 
 \subsection{Transverse interpolating rotations}
