@@ -6,6 +6,7 @@
 \usepackage{booktabs}
 \usepackage{makecell}
 \usepackage{placeins}
+\allowdisplaybreaks
 \usepackage[colorlinks=true,allcolors=blue]{hyperref}
 
 % Commands used by the manuscript.
@@ -66,30 +67,29 @@ meaning the metric is preserved up to a scale factor $\Lambda(x)$ under a confor
 \partial_{\mu}\epsilon_{\nu}(x)+\partial_{\nu}\epsilon_{\mu}(x)=F(x)g_{\mu\nu},\label{Killing}
 \end{align}
 where $F(x)=\Lambda(x)-1-\mathcal{O}(\epsilon^2)$. Equation~\eqref{Killing} is the conformal Killing equation. Contraction with $g^{\mu\nu}$ yields $F(x)=\frac{2}{d}\partial_{\mu}\epsilon^{\mu}$. There are four classes of solutions for $\epsilon_{\mu}(x)$:
-\begin{widetext}
 \begin{align}
 \label{conformal-generators}
 P_{\mu}&=i\partial_{\mu} &&\text{(translations)},\nonumber\\
-M_{\mu\nu}&=i\left(x_{\mu}\partial_{\nu}-x_{\nu}\partial_{\mu}\right) &&\text{(rotations and Lorentz transformations)},\nonumber\\
+M_{\mu\nu}&=i\left(x_{\mu}\partial_{\nu}-x_{\nu}\partial_{\mu}\right) &&\text{(rotations and}\nonumber\\
+&&&\text{Lorentz transformations)},\nonumber\\
 D&=ix_{\mu}\partial^{\mu} &&\text{(dilatation)},\nonumber\\
-\mathfrak{K}_{\mu}&=i\left(2x_{\mu}x_{\nu}\partial^{\nu}-x^2\partial_{\mu}\right) &&\text{(special conformal transformations (SCT))}.
+\mathfrak{K}_{\mu}&=i\left(2x_{\mu}x_{\nu}\partial^{\nu}-x^2\partial_{\mu}\right) &&\text{(special conformal}\nonumber\\
+&&&\text{transformations (SCT))}.
 \end{align}
-\end{widetext}
 Their corresponding infinitesimal coordinate variations are $\epsilon^{\mu}(x)=a^{\mu}$, $\epsilon^{\mu}(x)=M^{\mu}_{~\nu}x^{\nu}$, $\epsilon^{\mu}(x)=\lambda x^{\mu}$, and $\epsilon^{\mu}(x)=2(b\cdot x)x^{\mu}-x^2b^{\mu}$, respectively. In finite form, the SCT is
 \begin{align}
 x'^{\mu}=\frac{x^{\mu}-b^{\mu}x^{2}}{1-2b\cdot x+b^{2}x^{2}},
 \end{align}
 which can be understood as an inversion of $x^\mu$, followed by a translation by $b^\mu$, and then another inversion \cite{Blumenhagen,Ji-Hari-2026-PRD}. These generators form the full conformal algebra, which contains the Poincar\'e group as a subgroup.
-\begin{widetext}
 \begin{align}\label{conformalalgebra}
     \left[P_{{\mu}},P_{{\nu}}\right]&=0;~\left[\mathfrak{K}_{{\mu}},\mathfrak{K}_{{\nu}}\right]=0;\nonumber\\
  \left[D, P_{{\mu}}\right]&=-iP_{{\mu}};~\left[D, \mathfrak{K}_{{\mu}}\right]=+i\mathfrak{K}_{{\mu}};\nonumber\\
  \left[P_{{\rho}},M_{{\mu}{\nu}}\right]&=i\left(g_{{\rho}{\mu}}P_{{\nu}}-g_{{\rho}{\nu}}P_{{\mu}}\right);\nonumber\\
  \left[\mathfrak{K}_{{\rho}},M_{{\mu}{\nu}}\right]&=i\left(g_{{\rho}{\mu}}\mathfrak{K}_{{\nu}}-g_{{\rho}{\nu}}\mathfrak{K}_{{\mu}}\right);\nonumber\\
- \left[M_{{\alpha}{\beta}},M_{{\rho}{\sigma}}\right]&=-i\left(g_{{\beta}{\sigma}}M_{{\alpha}{\rho}}-g_{{\beta}{\rho}}M_{{\alpha}{\sigma}}+g_{{\alpha}{\rho}}M_{{\beta}{\sigma}}-g_{{\alpha}{\sigma}}M_{{\beta}{\rho}}\right);\nonumber\\
+ \left[M_{{\alpha}{\beta}},M_{{\rho}{\sigma}}\right]&=-i\left(g_{{\beta}{\sigma}}M_{{\alpha}{\rho}}-g_{{\beta}{\rho}}M_{{\alpha}{\sigma}}\right.\nonumber\\
+ &\qquad\left.+g_{{\alpha}{\rho}}M_{{\beta}{\sigma}}-g_{{\alpha}{\sigma}}M_{{\beta}{\rho}}\right);\nonumber\\
  \left[\mathfrak{K}_{{\mu}},P_{{\nu}}\right]&=-2i\left(g_{{\mu}{\nu}}D+M_{{\mu}{\nu}}\right);~\left[D, M_{{\mu}{\nu}}\right]=0.
 \end{align}
-\end{widetext}
 where, $g_{\mu\nu}$ is the metric tensor.
 
 %Poincare interpolation between IFD and LFD
@@ -115,7 +115,7 @@ However, this sign correlation does not exist in IFD, and the vacuum structure a
 \begin{table*}
 %   \caption{\label{tab:Kinematic_and_dynamic_generators_for_different_interoplation_angles}Kinematic and dynamic generators of the Poincaré group for different interpolation angles \cite{Ji2001, Ji2012, Ravikumar:2021xck}}
   \caption{\label{tab:Kinematic_and_dynamic_generators_for_different_interoplation_angles}Kinematic and dynamic generators of the Poincaré group for different interpolation angles \cite{Ji2001, Ji2012}}
-  \resizebox{\textwidth}{!}{%
+  {%
     \begin{tabular}{lcc}
 	% \hline
 	% \hline
@@ -288,16 +288,15 @@ where,
 %
 The algebra in Eq.~\eqref{algebrasimp}, with the metric in Eq.~\eqref{metric}, is the IFD realization of the conformal algebra. In particular,
 $J_{-2,-1}=-D$, $J_{-2,\mu}=-\mathfrak{K}_{\mu}/\sqrt{2}$, and
-$J_{-1,\mu}=P_{\mu}/\sqrt{2}$. Its explicit component commutators are summarized in Table~\ref{tableIFD}. \\
+$J_{-1,\mu}=P_{\mu}/\sqrt{2}$. Its explicit component commutators are summarized in Table~\ref{tableIFD}.
 
 \begin{turnpage}
 \begin{table*}
-\fontsize{7}{8}\selectfont
 \setlength{\tabcolsep}{1pt}
 \renewcommand{\arraystretch}{1.25}
 \caption{Conformal algebra $(3+1)$ in the IFD. {Here $K_3$ denotes the longitudinal boost and $\mathfrak{K}_3$ the longitudinal special conformal generator.}}
 \label{tableIFD}
-\adjustbox{max width=\linewidth, max totalheight=0.8\textwidth}{%
+{%
 \begin{tabular}{ |c||c|c|c|c|c|c|c|c|c|c|c|c|c|c|c| }
  \hline
  \rule{0pt}{16pt} & $\mathfrak{K}_{{0}}$ & $P_{{0}}$ & $D$ & $\mathfrak{K}_{{3}}$ & $P_{{3}}$ & $K_{{3}}$ & $P_{{1}}$ & $P_{{2}}$ & $\mathfrak{K}_{{1}}$ & $\mathfrak{K}_{{2}}$  & ${K}^{{1}}$ & ${K}^{{2}}$  & ${J}^{{2}}$ & ${J}^{{1}}$ & $J^{{3}}$ \\
@@ -718,7 +717,6 @@ The explicit $6\times6$ matrix representations are then given by
     \end{pmatrix};\nonumber
 \end{align}
 \end{widetext}
-\begin{widetext}
 \begin{align}
     \mathfrak{K}^{\hat{+}}&=\sqrt{2}\begin{pmatrix}
         0&0&0&0&0&0\\
@@ -727,19 +725,15 @@ The explicit $6\times6$ matrix representations are then given by
         0&0&0&0&0&0\\
         0&0&0&0&0&0\\
         i\mathbb{S}&0&0&0&0&0
-    \end{pmatrix};
-    ~\mathfrak{K}^{\hat{-}}=\sqrt{2}\begin{pmatrix}
+    \end{pmatrix};\nonumber\\
+    \mathfrak{K}^{\hat{-}}&=\sqrt{2}\begin{pmatrix}
         0&0&0&0&0&0\\
         0&0&0&0&0&i\\
         i\mathbb{S}&0&0&0&0&0\\
         0&0&0&0&0&0\\
         0&0&0&0&0&0\\
         -i\mathbb{C}&0&0&0&0&0
-    \end{pmatrix};\nonumber
-    \end{align}
-\end{widetext}
-\begin{widetext}
-    \begin{align}
+    \end{pmatrix};\nonumber\\
      P_{\hat{+}}&=\sqrt{2}\begin{pmatrix}
         0&0&-i&0&0&0\\
         0&0&0&0&0&0\\
@@ -747,37 +741,31 @@ The explicit $6\times6$ matrix representations are then given by
         0&0&0&0&0&0\\
         0&0&0&0&0&0\\
         0&-i\mathbb{S}&0&0&0&0
-    \end{pmatrix}~;P_{\hat{-}}=\sqrt{2}\begin{pmatrix}
+    \end{pmatrix};\nonumber\\
+    P_{\hat{-}}&=\sqrt{2}\begin{pmatrix}
         0&0&0&0&0&-i\\
         0&0&0&0&0&0\\
         0&-i\mathbb{S}&0&0&0&0\\
         0&0&0&0&0&0\\
         0&0&0&0&0&0\\
         0&i\mathbb{C}&0&0&0&0
-    \end{pmatrix}~;\nonumber
-    \end{align}
-\end{widetext}
-\begin{widetext}
-    \begin{align}
-        \mathcal{K}^{\hat{1}}=\begin{pmatrix}
+    \end{pmatrix}~;\nonumber\\
+        \mathcal{K}^{\hat{1}}&=\begin{pmatrix}
         0&0&0&0&0&0\\
         0&0&0&0&0&0\\
         0&0&0&i\mathbb{S}&0&0\\
         0&0&0&0&0&i\\
         0&0&0&0&0&0\\
         0&0&0&-i\mathbb{C}&0&0
-    \end{pmatrix}~;~~~~~~\mathcal{K}^{\hat{2}}=\begin{pmatrix}
+    \end{pmatrix};\nonumber\\
+    \mathcal{K}^{\hat{2}}&=\begin{pmatrix}
         0&0&0&0&0&0\\
         0&0&0&0&0&0\\
         0&0&0&0&i\mathbb{S}&0\\
         0&0&0&0&0&0\\
         0&0&0&0&0&i\\
         0&0&0&0&-i\mathbb{C}&0
-    \end{pmatrix}~;\nonumber
-    \end{align}
-\end{widetext}
-\begin{widetext}
-    \begin{align}
+    \end{pmatrix}~;\nonumber\\
     \mathcal{D}^{\hat{1}}&=\begin{pmatrix}
         0&0&0&0&0&0\\
         0&0&0&0&0&0\\
@@ -785,26 +773,22 @@ The explicit $6\times6$ matrix representations are then given by
         0&0&i&0&0&0\\
         0&0&0&0&0&0\\
         0&0&0&i\mathbb{S}&0&0
-    \end{pmatrix}~;~~~~~~\mathcal{D}^{\hat{2}}=\begin{pmatrix}
+    \end{pmatrix};\quad\mathcal{D}^{\hat{2}}=\begin{pmatrix}
         0&0&0&0&0&0\\
         0&0&0&0&0&0\\
         0&0&0&0&i\mathbb{C}&0\\
         0&0&0&0&0&0\\
         0&0&i&0&0&0\\
         0&0&0&0&i\mathbb{S}&0
-    \end{pmatrix}~;\nonumber
-    \end{align}
-\end{widetext}
-\begin{widetext}
-    \begin{align}
-        \mathfrak{K}_1=\sqrt{2}\begin{pmatrix}
+    \end{pmatrix}~;\nonumber\\
+        \mathfrak{K}_1&=\sqrt{2}\begin{pmatrix}
     0&0&0&0&0&0\\
     0&0&0&i&0&0\\
     0&0&0&0&0&0\\
     -i&0&0&0&0&0\\
     0&0&0&0&0&0\\
     0&0&0&0&0&0
-    \end{pmatrix}~;
+    \end{pmatrix};\nonumber\\
     \mathfrak{K}_2&=\sqrt{2}\begin{pmatrix}
     0&0&0&0&0&0\\
     0&0&0&0&i&0\\
@@ -812,30 +796,23 @@ The explicit $6\times6$ matrix representations are then given by
     0&0&0&0&0&0\\
     -i&0&0&0&0&0\\
     0&0&0&0&0&0
-    \end{pmatrix}~;\nonumber
-    \end{align}
-\end{widetext}
-\begin{widetext}
-    \begin{align}
-        P_1=\sqrt{2}\begin{pmatrix}
+    \end{pmatrix}~;\nonumber\\
+        P_1&=\sqrt{2}\begin{pmatrix}
     0&0&0&-i&0&0\\
     0&0&0&0&0&0\\
     0&0&0&0&0&0\\
     0&i&0&0&0&0\\
     0&0&0&0&0&0\\
     0&0&0&0&0&0
-    \end{pmatrix}~;~~~~~~
-    P_2=\sqrt{2}\begin{pmatrix}
+    \end{pmatrix};\nonumber\\
+    P_2&=\sqrt{2}\begin{pmatrix}
     0&0&0&0&-i&0\\
     0&0&0&0&0&0\\
     0&0&0&0&0&0\\
     0&0&0&0&0&0\\
     0&i&0&0&0&0\\
     0&0&0&0&0&0
-    \end{pmatrix}~;\nonumber
-    \end{align}
-\end{widetext}
-    \begin{align}
+    \end{pmatrix}~;\nonumber\\
         J^3&=\begin{pmatrix}
     0&0&0&0&0&0\\
     0&0&0&0&0&0\\
@@ -924,7 +901,7 @@ $\delta \to 0$ and $\delta \to \pi/4$, we find the corresponding kinematic gener
         %\centering
         \caption{Transformation of interpolating time under each conformal generator in $(3+1)$ dimensions. Each row denotes a one-parameter transformation $X'=e^{-i\lambda_G G}X$, with the parameter associated with the displayed generator $G$: $b^{\hat{\pm}}$, $b^1$, and $b^2$ for special conformal transformations; $a^{\hat{\pm}}$, $a^1$, and $a^2$ for translations; $\alpha_{\hat{\pm}}$ for $D_{\hat{\pm}}$; $\eta^1$ and $\eta^2$ for $\mathcal{D}^{\hat{1}}$ and $\mathcal{D}^{\hat{2}}$; $\phi^1$ and $\phi^2$ for $\mathcal{K}^{\hat{1}}$ and $\mathcal{K}^{\hat{2}}$; and $\theta$ for $J^3$. The interpolating parameter between IFD and LFD is $\delta$.}
         \label{tablexprime}
-        \resizebox{\textwidth}{!}{
+        {%
         \begin{tabular}{|c||c|c|}
         \hline
              \rule{0pt}{16pt} Generators & $x^{\hat{+}\prime}$\\
@@ -961,16 +938,12 @@ $\delta \to 0$ and $\delta \to \pi/4$, we find the corresponding kinematic gener
                \hline
         \end{tabular}}
     \end{table*}
-\FloatBarrier
 
 \newcommand{\IFDTimeTable}{%
     \begin{table}[!htbp]
       \centering
-      \small
         \caption{Transformation of the IFD time in $(3+1)$d}
         \label{tablex0prime}
-        \caption{Transformation of LFD time in $(3+1)$d. {The first two rows are the $\delta\to\pi/4$ limits of the $\mathfrak{K}^{\hat{\pm}}$ rows of Table~\ref{tablexprime}; since $\mathfrak{K}^{\hat{\pm}}\to\mathfrak{K}_{\mp}$ with $\mathfrak{K}_{\pm}=(\mathfrak{K}_0\mp\mathfrak{K}_3)/\sqrt{2}$ (Table~\ref{tab:generator_limits}), $\mathfrak{K}_{-}$ is paired with $b^{+}$ and $\mathfrak{K}_{+}$ with $b^{-}$.}}
-        \label{tablexplusprime}
         \begin{tabular}{|c||c|}
         \hline
              \rule{0pt}{16pt} Generators & $x^{{0}\prime}$\\
@@ -1013,7 +986,8 @@ $\delta \to 0$ and $\delta \to \pi/4$, we find the corresponding kinematic gener
 \newcommand{\LFDTimeTable}{%
     \begin{table}[!htbp]
         \centering
-        \small
+        \caption{Transformation of LFD time in $(3+1)$d. {The first two rows are the $\delta\to\pi/4$ limits of the $\mathfrak{K}^{\hat{\pm}}$ rows of Table~\ref{tablexprime}; since $\mathfrak{K}^{\hat{\pm}}\to\mathfrak{K}_{\mp}$ with $\mathfrak{K}_{\pm}=(\mathfrak{K}_0\mp\mathfrak{K}_3)/\sqrt{2}$ (Table~\ref{tab:generator_limits}), $\mathfrak{K}_{-}$ is paired with $b^{+}$ and $\mathfrak{K}_{+}$ with $b^{-}$.}}
+        \label{tablexplusprime}
         \begin{tabular}{|c||c|}
         \hline
              \rule{0pt}{16pt} Generators & $x^{{+}\prime}$\\
@@ -1055,7 +1029,8 @@ $\delta \to 0$ and $\delta \to \pi/4$, we find the corresponding kinematic gener
 
 \newcommand{\KinematicGeneratorTable}{%
     \begin{table*}
-    \resizebox{\textwidth}{!}{%
+    \setlength{\tabcolsep}{3pt}
+    {%
     \begin{tabular}{lcc}
 	Interpolation angle & Kinematic & Dynamic \\
 	\hline
@@ -1081,7 +1056,6 @@ in Table~\ref{tablex0prime} of the present paper.} of Ref.~\cite{Ji-Hari-2026-PR
 Consistent with Table~\ref{tablexprime}, the seven kinematic generators are $\mathcal{K}^{\hat{1}}=-J^{2}$, $\mathcal{K}^{\hat{2}}=J^{1}$, $J^{3}$, $P^{1}$, $P^{2}$, $P^{3}=-P_{3}$, and $D$.
 
 \IFDTimeTable
-\FloatBarrier
 
 In the limit to $\delta=\pi/4$, i.e., the LFD ($\mathbb{C}=0;~\mathbb{S}=1$), we find the results shown in Table~\ref{tablexplusprime} for the transformed $x^{+\prime}$ for each $(3+1)$d conformal generator. The eight kinematic generators are $\mathcal{K}^{\hat{1}}=-E^{1}$, $\mathcal{K}^{\hat{2}}=-E^{2}$, $J^{3}$, $P^{1}$, $P^{2}$, $P_{-}=\frac{P_{0}-P_{3}}{\sqrt{2}}$, $D_{+}=\frac{(D+K_3)}{\sqrt{2}}$, and $D_{-}=\frac{(D-K_3)}{\sqrt{2}}$. Equivalently, the latter two generators span the kinematic directions $D$ and $K_3$, where $K_3=\left(D_{\hat{+}}s-D_{\hat{-}}c\right)=J_{\hat{-}\hat{+}}$ at $\delta=\pi/4$. {For $\mathcal{D}^{\hat{1}}$ and $\mathcal{D}^{\hat{2}}$, the entries of Table~\ref{tablexprime} contain $1/\sqrt{\mathbb{C}}$ and $\mathbb{S}/\mathbb{C}$, which separately diverge as $\delta\to\pi/4$ ($\mathbb{C}\to0$). The combinations are nevertheless finite, since $\cosh(\sqrt{\mathbb{C}}\eta^{i})=1+\tfrac{1}{2}\mathbb{C}(\eta^{i})^2+\mathcal{O}(\mathbb{C}^2)$ and $\sinh(\sqrt{\mathbb{C}}\eta^{i})/\sqrt{\mathbb{C}}=\eta^{i}+\mathcal{O}(\mathbb{C})$ ($i=1,2$). Hence, in the LFD limit, $x^{\hat{+}\prime}\to x^{+}+\tfrac{1}{2}(\eta^{i})^2x^{-}+\eta^{i}x_{i}$, in agreement with the $-F^{i}$ rows of Table~\ref{tablexplusprime}.}
 { 
@@ -1089,7 +1063,6 @@ The matrices in Eqs.\eqref{A100}, \eqref{A104}, \eqref{A108} and \eqref{A112} al
 
 
 \LFDTimeTable
-\FloatBarrier
 
 Finally, we may contrast the behavior of the special conformal transformations (SCT) between IFD and LFD in $(3+1)$ dimensions with the $(1+1)$ dimensional case. In $(1+1)$ dimensions, the transverse coordinates vanish ($\vec{x}^{\perp} = 0$), and the transformation under $\mathfrak{K}_{-}$ simplifies to $x^{+\prime} = x^{+}$, making it an additional kinematic generator for LFD. However, in $(3+1)$ dimensions, the presence of the transverse term $\vec{x}^{\perp}\cdot\vec{x}^{\perp}$ in the numerator of $x^{+\prime}$ ({as shown in Table~\ref{tablexplusprime}}) means that the light-front time is no longer invariant under $\mathfrak{K}_{-}$. Consequently, $\mathfrak{K}_{-}$ in LFD transforms from being kinematic in $(1+1)$d to becoming dynamical in $(3+1)$d.
 However, the longitudinal boost $K_3$
@@ -1097,7 +1070,6 @@ in LFD is still kinematic in (3+1)d.
 As summarized in Table~\ref{tab:Kinematic_and_dynamic_generators_for_different_interoplation_angles_conformal1+1}, out of the 15 conformal generators in $(3+1)$ dimensions, 8 generators are kinematic in LFD, compared to 7 in IFD. This demonstrates that LFD still maximizes the total number of kinematic generators in $(3+1)$ dimensions, albeit with a different dynamical balance than in lower dimensions.
 
 \KinematicGeneratorTable
-\FloatBarrier
 
 %As a result, when moving from IFD to LFD in $(3+1)$ dimensions, the kinematic subalgebra gains the longitudinal-boost direction $K_3$. 
 
@@ -1146,7 +1118,6 @@ J^1&=\frac{i}{2}\gamma_2\gamma_3,
 form $K_3=-K^3$. Substitution of Eq.~\eqref{eq:ifd-dirac-dictionary} into
 Eq.~\eqref{Jab} yields the following representation which we denote as $\rho_\gamma(J_{ab})$: \cite{Dirac1936, Hepner1962, Weinberg_2010}
 \begin{widetext}
-\begingroup\footnotesize
 \begin{align}
 \rho_\gamma(J_{ab})=\frac{i}{2}
 \begin{pmatrix}
@@ -1159,7 +1130,6 @@ Eq.~\eqref{Jab} yields the following representation which we denote as $\rho_\ga
 \end{pmatrix}.
 \label{eq:ifd-dirac-jab}
 \end{align}
-\endgroup
 \end{widetext}
 For example, $\rho_\gamma(J_{-2,-1})={+}i\gamma_5/2=-D$ and the
 translation and special-conformal entries reproduce
@@ -1179,14 +1149,13 @@ The standard Dirac basis for the $\gamma$ matrices is given by
 \end{align*}
 
 Using the dictionary in Eq.~\eqref{eq:ifd-dirac-dictionary}, the explicit $4\times 4$ representations for the fifteen conformal generators are:
-\begin{widetext}
 \begin{align*}
     J^{1}&=\frac{1}{2}\begin{pmatrix}
     0&1&0&0\\
     1&0&0&0\\
     0&0&0&1\\
     0&0&1&0
-    \end{pmatrix}~;~~~~~~J^{2}=\frac{1}{2}\begin{pmatrix}
+    \end{pmatrix};\quad J^{2}=\frac{1}{2}\begin{pmatrix}
     0&-i&0&0\\
     i&0&0&0\\
     0&0&0&-i\\
@@ -1197,8 +1166,7 @@ Using the dictionary in Eq.~\eqref{eq:ifd-dirac-dictionary}, the explicit $4\tim
     0&-1&0&0\\
     0&0&1&0\\
     0&0&0&-1
-    \end{pmatrix}~;~~~~~~
-    K^{1}=\frac{i}{2}\begin{pmatrix}
+    \end{pmatrix};\quad K^{1}=\frac{i}{2}\begin{pmatrix}
     0&0&0&1\\
     0&0&1&0\\
     0&1&0&0\\
@@ -1209,7 +1177,7 @@ Using the dictionary in Eq.~\eqref{eq:ifd-dirac-dictionary}, the explicit $4\tim
     0&0&-1&0\\
     0&1&0&0\\
     -1&0&0&0
-    \end{pmatrix}~;~~~~~~K^{3}=\frac{i}{2}\begin{pmatrix}
+    \end{pmatrix};\quad K^{3}=\frac{i}{2}\begin{pmatrix}
     0&0&1&0\\
     0&0&0&-1\\
     1&0&0&0\\
@@ -1220,7 +1188,7 @@ Using the dictionary in Eq.~\eqref{eq:ifd-dirac-dictionary}, the explicit $4\tim
     0&1&0&-1\\
     1&0&-1&0\\
     0&1&0&-1
-    \end{pmatrix}~;~~~~~~P_1=\frac{i}{2}\begin{pmatrix}
+    \end{pmatrix};\quad P_1=\frac{i}{2}\begin{pmatrix}
     0&1&0&-1\\
     1&0&-1&0\\
     0&1&0&-1\\
@@ -1231,7 +1199,7 @@ Using the dictionary in Eq.~\eqref{eq:ifd-dirac-dictionary}, the explicit $4\tim
     -1&0&1&0\\
     0&1&0&-1\\
     -1&0&1&0
-    \end{pmatrix}~;~~~~~~P_3=\frac{i}{2}\begin{pmatrix}
+    \end{pmatrix};\quad P_3=\frac{i}{2}\begin{pmatrix}
     1&0&-1&0\\
     0&-1&0&1\\
     1&0&-1&0\\
@@ -1242,7 +1210,8 @@ Using the dictionary in Eq.~\eqref{eq:ifd-dirac-dictionary}, the explicit $4\tim
     0&-1&0&-1\\
     1&0&1&0\\
     0&1&0&1
-    \end{pmatrix}~;~~~~~~\mathfrak{K}_1=\frac{i}{2}\begin{pmatrix}
+    \end{pmatrix};\\
+    \mathfrak{K}_1&=\frac{i}{2}\begin{pmatrix}
     0&1&0&1\\
     1&0&1&0\\
     0&-1&0&-1\\
@@ -1253,7 +1222,8 @@ Using the dictionary in Eq.~\eqref{eq:ifd-dirac-dictionary}, the explicit $4\tim
     -1&0&-1&0\\
     0&-1&0&-1\\
     1&0&1&0
-    \end{pmatrix}~;~~~~~~\mathfrak{K}_3=\frac{i}{2}\begin{pmatrix}
+    \end{pmatrix};\\
+    \mathfrak{K}_3&=\frac{i}{2}\begin{pmatrix}
     1&0&1&0\\
     0&-1&0&-1\\
     -1&0&-1&0\\
@@ -1266,10 +1236,8 @@ Using the dictionary in Eq.~\eqref{eq:ifd-dirac-dictionary}, the explicit $4\tim
     0&1&0&0
     \end{pmatrix}.
 \end{align*}
-\end{widetext}
 
 
-\begin{widetext}
 \section{Derivation of the Interpolating-Time Transformations}
 \label{app:interpolating-time-derivations}
 
@@ -1296,8 +1264,8 @@ X_{-2}'\\ X_{-1}'\\ X_{\hat{+}}'\\ X_1'\\ X_2'\\ X_{\hat{-}}'
 &=e^{-ib^{\hat{+}}\mathfrak{K}^{\hat{+}}}
 \begin{pmatrix}
 X_{-2}\\ X_{-1}\\ X_{\hat{+}}\\ X_1\\ X_2\\ X_{\hat{-}}
-\end{pmatrix}
-=\begin{pmatrix}
+\end{pmatrix}\nonumber\\
+&=\begin{pmatrix}
 1 & 0 & 0 & 0 & 0 & 0\\
 \mathbb{C} (b^{\hat{+}})^{2} & 1 & \sqrt{2} b^{\hat{+}} & 0 & 0 & 0\\
 \sqrt{2} \mathbb{C} b^{\hat{+}} & 0 & 1 & 0 & 0 & 0\\
@@ -1320,16 +1288,16 @@ X_{\hat{-}}+\sqrt{2}\mathbb{S}b^{\hat{+}}X_{-2}
 \end{align}
 \begin{align}
 x_{\hat{+}}'
-&=-\frac{1}{\sqrt{2}}\frac{X_{\hat{+}}'}{X_{-1}'}
-=-\frac{1}{\sqrt{2}}
+&=-\frac{1}{\sqrt{2}}\frac{X_{\hat{+}}'}{X_{-1}'}\nonumber\\
+&=-\frac{1}{\sqrt{2}}
 \frac{X_{\hat{+}}/X_{-1}+\sqrt{2}\mathbb{C}b^{\hat{+}}X_{-2}/X_{-1}}
 {1+\sqrt{2}b^{\hat{+}}X_{\hat{+}}/X_{-1}
  +\mathbb{C}(b^{\hat{+}})^2X_{-2}/X_{-1}}\nonumber\\
 &=\frac{x_{\hat{+}}-\mathbb{C}b^{\hat{+}}x^2}
 {1-2b^{\hat{+}}x_{\hat{+}}+\mathbb{C}(b^{\hat{+}})^2x^2}, \nonumber\\
 x_{\hat{-}}'
-&=-\frac{1}{\sqrt{2}}\frac{X_{\hat{-}}'}{X_{-1}'}
-=-\frac{1}{\sqrt{2}}
+&=-\frac{1}{\sqrt{2}}\frac{X_{\hat{-}}'}{X_{-1}'}\nonumber\\
+&=-\frac{1}{\sqrt{2}}
 \frac{X_{\hat{-}}/X_{-1}+\sqrt{2}\mathbb{S}b^{\hat{+}}X_{-2}/X_{-1}}
 {1+\sqrt{2}b^{\hat{+}}X_{\hat{+}}/X_{-1}
  +\mathbb{C}(b^{\hat{+}})^2X_{-2}/X_{-1}}\nonumber\\
@@ -1358,8 +1326,8 @@ X_{-2}'\\ X_{-1}'\\ X_{\hat{+}}'\\ X_1'\\ X_2'\\ X_{\hat{-}}'
 &=e^{-ib^{\hat{-}}\mathfrak{K}^{\hat{-}}}
 \begin{pmatrix}
 X_{-2}\\ X_{-1}\\ X_{\hat{+}}\\ X_1\\ X_2\\ X_{\hat{-}}
-\end{pmatrix}
-=\begin{pmatrix}
+\end{pmatrix}\nonumber\\
+&=\begin{pmatrix}
 1 & 0 & 0 & 0 & 0 & 0\\
 - \mathbb{C} (b^{\hat{-}})^{2} & 1 & 0 & 0 & 0 & \sqrt{2} b^{\hat{-}}\\
 \sqrt{2} \mathbb{S} b^{\hat{-}} & 0 & 1 & 0 & 0 & 0\\
@@ -1382,16 +1350,16 @@ X_{\hat{-}}-\sqrt{2}\mathbb{C}b^{\hat{-}}X_{-2}
 \end{align}
 \begin{align}
 x_{\hat{+}}'
-&=-\frac{1}{\sqrt{2}}\frac{X_{\hat{+}}'}{X_{-1}'}
-=-\frac{1}{\sqrt{2}}
+&=-\frac{1}{\sqrt{2}}\frac{X_{\hat{+}}'}{X_{-1}'}\nonumber\\
+&=-\frac{1}{\sqrt{2}}
 \frac{X_{\hat{+}}/X_{-1}+\sqrt{2}\mathbb{S}b^{\hat{-}}X_{-2}/X_{-1}}
 {1+\sqrt{2}b^{\hat{-}}X_{\hat{-}}/X_{-1}
  -\mathbb{C}(b^{\hat{-}})^2X_{-2}/X_{-1}}\nonumber\\
 &=\frac{x_{\hat{+}}-\mathbb{S}b^{\hat{-}}x^2}
 {1-2b^{\hat{-}}x_{\hat{-}}-\mathbb{C}(b^{\hat{-}})^2x^2}, \nonumber\\
 x_{\hat{-}}'
-&=-\frac{1}{\sqrt{2}}\frac{X_{\hat{-}}'}{X_{-1}'}
-=-\frac{1}{\sqrt{2}}
+&=-\frac{1}{\sqrt{2}}\frac{X_{\hat{-}}'}{X_{-1}'}\nonumber\\
+&=-\frac{1}{\sqrt{2}}
 \frac{X_{\hat{-}}/X_{-1}-\sqrt{2}\mathbb{C}b^{\hat{-}}X_{-2}/X_{-1}}
 {1+\sqrt{2}b^{\hat{-}}X_{\hat{-}}/X_{-1}
  -\mathbb{C}(b^{\hat{-}})^2X_{-2}/X_{-1}}\nonumber\\
@@ -1420,8 +1388,8 @@ X_{-2}'\\ X_{-1}'\\ X_{\hat{+}}'\\ X_1'\\ X_2'\\ X_{\hat{-}}'
 &=e^{-ia^{\hat{+}}P_{\hat{+}}}
 \begin{pmatrix}
 X_{-2}\\ X_{-1}\\ X_{\hat{+}}\\ X_1\\ X_2\\ X_{\hat{-}}
-\end{pmatrix}
-=\begin{pmatrix}
+\end{pmatrix}\nonumber\\
+&=\begin{pmatrix}
 1 & \mathbb{C} (a^{\hat{+}})^{2} & - \sqrt{2} a^{\hat{+}} & 0 & 0 & 0\\
 0 & 1 & 0 & 0 & 0 & 0\\
 0 & - \sqrt{2} \mathbb{C} a^{\hat{+}} & 1 & 0 & 0 & 0\\
@@ -1465,8 +1433,8 @@ X_{-2}'\\ X_{-1}'\\ X_{\hat{+}}'\\ X_1'\\ X_2'\\ X_{\hat{-}}'
 &=e^{-ia^{\hat{-}}P_{\hat{-}}}
 \begin{pmatrix}
 X_{-2}\\ X_{-1}\\ X_{\hat{+}}\\ X_1\\ X_2\\ X_{\hat{-}}
-\end{pmatrix}
-=\begin{pmatrix}
+\end{pmatrix}\nonumber\\
+&=\begin{pmatrix}
 1 & - \mathbb{C} (a^{\hat{-}})^{2} & 0 & 0 & 0 & - \sqrt{2} a^{\hat{-}}\\
 0 & 1 & 0 & 0 & 0 & 0\\
 0 & - \sqrt{2} \mathbb{S} a^{\hat{-}} & 1 & 0 & 0 & 0\\
@@ -1580,6 +1548,7 @@ hence
 \subsubsection{\texorpdfstring{$K_{3}$}{K3}}
 The transformation of the interpolating projective
 space-time vector by $K_{3}$ is
+\begin{widetext}
 \begin{align}
 \begin{pmatrix}
     {X}_{\hat{-2}}'\\
@@ -1634,6 +1603,7 @@ space-time vector by $K_{3}$ is
         -(\mathbb{C}\sinh{\eta_{3}}){X}_{\hat{+}}+(\cosh{\eta_{3}}-\mathbb{S}\sinh{\eta_{3}}){X}_{\hat{-}}
     \end{pmatrix}
 \end{align}
+\end{widetext}
 On space-time, this transformation gives
 \begin{align}
     x_{\hat{+}}'&=\frac{-1}{\sqrt{2}}\frac{{X}_{{\hat{+}}}'}{ {X}_{-1}'}\\
@@ -1647,6 +1617,7 @@ and
     x_{\hat{-}}'&=-(\mathbb{C}\sinh{\eta_{3}}){x}_{\hat{+}}+(\cosh{\eta_{3}}-\mathbb{S}\sinh{\eta_{3}}){x}_{\hat{-}}
 \end{align}
 hence
+\begin{widetext}
 \begin{align}
     x^{\hat{+}\prime}=&\mathbb{C}x^{\prime}_{\hat{+}}+\mathbb{S}x^{\prime}_{\hat{-}}\\
     =&\cosh{\eta_{3}}\mathbb{C}{x}_{\hat{+}}+\sinh{\eta_{3}}\mathbb{S}\mathbb{C}{x}_{\hat{+}}-\sinh{\eta_{3}}\mathbb{C}\mathbb{C}{x}_{\hat{-}}\nonumber\\
@@ -1655,11 +1626,13 @@ hence
     &~~~~~~~~~~~~~~-\sinh{\eta_{3}}\mathbb{S}(\mathbb{C}x_{\hat{+}}+\mathbb{S}x_{\hat{-}})\\
     x^{\hat{+}\prime}=&(\cosh{\eta_{3}}-\mathbb{S}\sinh{\eta_{3}})x^{\hat{+}}+\mathbb{C}(\sinh{\eta_{3}})x^{\hat{-}}
 \end{align}
+\end{widetext}
 
 \subsubsection{\texorpdfstring{$D_{\hat{+}}$}{D hat plus}}
 
 Let $v=\alpha_{\hat{+}}\sin\delta$. The transformation of the interpolating projective
 space-time vector by $D_{\hat{+}}$ is
+\begin{widetext}
 \begin{align}
 \begin{pmatrix}
 X_{-2}'\\ X_{-1}'\\ X_{\hat{+}}'\\ X_1'\\ X_2'\\ X_{\hat{-}}'
@@ -1689,6 +1662,7 @@ X_1\\ X_2\\
  +\left(\cosh v-\mathbb{S}\sinh v\right)X_{\hat{-}}
 \end{pmatrix}.
 \end{align}
+\end{widetext}
 Thus,
 \begin{align}
 x_{\hat{+}}'&=e^{-\alpha_{\hat{+}}\cos\delta}
@@ -1711,6 +1685,7 @@ x^{\hat{+}\prime}
 
 Let $u=\alpha_{\hat{-}}\cos\delta$. The transformation of the interpolating projective
 space-time vector by $D_{\hat{-}}$ is
+\begin{widetext}
 \begin{align}
 \begin{pmatrix}
 X_{-2}'\\ X_{-1}'\\ X_{\hat{+}}'\\ X_1'\\ X_2'\\ X_{\hat{-}}'
@@ -1740,6 +1715,7 @@ X_1\\ X_2\\
  +\left(\cosh u+\mathbb{S}\sinh u\right)X_{\hat{-}}
 \end{pmatrix}.
 \end{align}
+\end{widetext}
 It follows that
 \begin{align}
 x_{\hat{+}}'&=e^{-\alpha_{\hat{-}}\sin\delta}
@@ -1770,8 +1746,8 @@ X_{-2}'\\ X_{-1}'\\ X_{\hat{+}}'\\ X_1'\\ X_2'\\ X_{\hat{-}}'
 &=e^{-i\theta J^3}
 \begin{pmatrix}
 X_{-2}\\ X_{-1}\\ X_{\hat{+}}\\ X_1\\ X_2\\ X_{\hat{-}}
-\end{pmatrix}
-=\begin{pmatrix}
+\end{pmatrix}\nonumber\\
+&=\begin{pmatrix}
 1 & 0 & 0 & 0 & 0 & 0\\
 0 & 1 & 0 & 0 & 0 & 0\\
 0 & 0 & 1 & 0 & 0 & 0\\
@@ -1793,9 +1769,9 @@ X_{\hat{-}}
 \end{align}
 and
 \begin{align}
-x_{\hat{+}}'=-\frac{1}{\sqrt{2}}\frac{X_{\hat{+}}}{X_{-1}}=x_{\hat{+}},\qquad
-x_{\hat{-}}'=-\frac{1}{\sqrt{2}}\frac{X_{\hat{-}}}{X_{-1}}=x_{\hat{-}},\qquad
-x^{\hat{+}\prime}=x^{\hat{+}}.
+x_{\hat{+}}'&=-\frac{1}{\sqrt{2}}\frac{X_{\hat{+}}}{X_{-1}}=x_{\hat{+}},\nonumber\\
+x_{\hat{-}}'&=-\frac{1}{\sqrt{2}}\frac{X_{\hat{-}}}{X_{-1}}=x_{\hat{-}},\nonumber\\
+x^{\hat{+}\prime}&=x^{\hat{+}}.
 \end{align}
 
 \subsubsection{\texorpdfstring{$\mathfrak{K}_{1}$}{K1}}
@@ -1809,8 +1785,8 @@ X_{-2}'\\ X_{-1}'\\ X_{\hat{+}}'\\ X_1'\\ X_2'\\ X_{\hat{-}}'
 &=e^{-ib^1\mathfrak{K}_1}
 \begin{pmatrix}
 X_{-2}\\ X_{-1}\\ X_{\hat{+}}\\ X_1\\ X_2\\ X_{\hat{-}}
-\end{pmatrix}
-=\begin{pmatrix}
+\end{pmatrix}\nonumber\\
+&=\begin{pmatrix}
 1 & 0 & 0 & 0 & 0 & 0\\
 - (b^{1})^{2} & 1 & 0 & \sqrt{2} b^{1} & 0 & 0\\
 0 & 0 & 1 & 0 & 0 & 0\\
@@ -1832,14 +1808,14 @@ X_{\hat{-}}
 \end{align}
 \begin{align}
 x_{\hat{+}}'
-&=-\frac{1}{\sqrt{2}}\frac{X_{\hat{+}}'}{X_{-1}'}
-=-\frac{1}{\sqrt{2}}
+&=-\frac{1}{\sqrt{2}}\frac{X_{\hat{+}}'}{X_{-1}'}\nonumber\\
+&=-\frac{1}{\sqrt{2}}
 \frac{X_{\hat{+}}/X_{-1}}
 {1+\sqrt{2}b^1X_1/X_{-1}-(b^1)^2X_{-2}/X_{-1}}\nonumber\\
 &=\frac{x_{\hat{+}}}{1-2b^1x_1-(b^1)^2x^2}, \nonumber\\
 x_{\hat{-}}'
-&=-\frac{1}{\sqrt{2}}\frac{X_{\hat{-}}'}{X_{-1}'}
-=-\frac{1}{\sqrt{2}}
+&=-\frac{1}{\sqrt{2}}\frac{X_{\hat{-}}'}{X_{-1}'}\nonumber\\
+&=-\frac{1}{\sqrt{2}}
 \frac{X_{\hat{-}}/X_{-1}}
 {1+\sqrt{2}b^1X_1/X_{-1}-(b^1)^2X_{-2}/X_{-1}}\nonumber\\
 &=\frac{x_{\hat{-}}}{1-2b^1x_1-(b^1)^2x^2}, \nonumber\\
@@ -1859,8 +1835,8 @@ X_{-2}'\\ X_{-1}'\\ X_{\hat{+}}'\\ X_1'\\ X_2'\\ X_{\hat{-}}'
 &=e^{-ib^2\mathfrak{K}_2}
 \begin{pmatrix}
 X_{-2}\\ X_{-1}\\ X_{\hat{+}}\\ X_1\\ X_2\\ X_{\hat{-}}
-\end{pmatrix}
-=\begin{pmatrix}
+\end{pmatrix}\nonumber\\
+&=\begin{pmatrix}
 1 & 0 & 0 & 0 & 0 & 0\\
 - (b^{2})^{2} & 1 & 0 & 0 & \sqrt{2} b^{2} & 0\\
 0 & 0 & 1 & 0 & 0 & 0\\
@@ -1882,14 +1858,14 @@ X_{\hat{-}}
 \end{align}
 \begin{align}
 x_{\hat{+}}'
-&=-\frac{1}{\sqrt{2}}\frac{X_{\hat{+}}'}{X_{-1}'}
-=-\frac{1}{\sqrt{2}}
+&=-\frac{1}{\sqrt{2}}\frac{X_{\hat{+}}'}{X_{-1}'}\nonumber\\
+&=-\frac{1}{\sqrt{2}}
 \frac{X_{\hat{+}}/X_{-1}}
 {1+\sqrt{2}b^2X_2/X_{-1}-(b^2)^2X_{-2}/X_{-1}}\nonumber\\
 &=\frac{x_{\hat{+}}}{1-2b^2x_2-(b^2)^2x^2}, \nonumber\\
 x_{\hat{-}}'
-&=-\frac{1}{\sqrt{2}}\frac{X_{\hat{-}}'}{X_{-1}'}
-=-\frac{1}{\sqrt{2}}
+&=-\frac{1}{\sqrt{2}}\frac{X_{\hat{-}}'}{X_{-1}'}\nonumber\\
+&=-\frac{1}{\sqrt{2}}
 \frac{X_{\hat{-}}/X_{-1}}
 {1+\sqrt{2}b^2X_2/X_{-1}-(b^2)^2X_{-2}/X_{-1}}\nonumber\\
 &=\frac{x_{\hat{-}}}{1-2b^2x_2-(b^2)^2x^2}, \nonumber\\
@@ -1909,8 +1885,8 @@ X_{-2}'\\ X_{-1}'\\ X_{\hat{+}}'\\ X_1'\\ X_2'\\ X_{\hat{-}}'
 &=e^{-ia^1P_1}
 \begin{pmatrix}
 X_{-2}\\ X_{-1}\\ X_{\hat{+}}\\ X_1\\ X_2\\ X_{\hat{-}}
-\end{pmatrix}
-=\begin{pmatrix}
+\end{pmatrix}\nonumber\\
+&=\begin{pmatrix}
 1 & - (a^{1})^{2} & 0 & - \sqrt{2} a^{1} & 0 & 0\\
 0 & 1 & 0 & 0 & 0 & 0\\
 0 & 0 & 1 & 0 & 0 & 0\\
@@ -1927,9 +1903,9 @@ X_{-1}\\ X_{\hat{+}}\\ X_1+\sqrt{2}a^1X_{-1}\\ X_2\\ X_{\hat{-}}
 \end{pmatrix}.
 \end{align}
 \begin{align}
-x_{\hat{+}}'=-\frac{1}{\sqrt{2}}\frac{X_{\hat{+}}}{X_{-1}}=x_{\hat{+}},\qquad
-x_{\hat{-}}'=-\frac{1}{\sqrt{2}}\frac{X_{\hat{-}}}{X_{-1}}=x_{\hat{-}},\qquad
-x^{\hat{+}\prime}=x^{\hat{+}}.
+x_{\hat{+}}'&=-\frac{1}{\sqrt{2}}\frac{X_{\hat{+}}}{X_{-1}}=x_{\hat{+}},\nonumber\\
+x_{\hat{-}}'&=-\frac{1}{\sqrt{2}}\frac{X_{\hat{-}}}{X_{-1}}=x_{\hat{-}},\nonumber\\
+x^{\hat{+}\prime}&=x^{\hat{+}}.
 \end{align}
 
 \subsubsection{\texorpdfstring{$P_{2}$}{P2}}
@@ -1943,8 +1919,8 @@ X_{-2}'\\ X_{-1}'\\ X_{\hat{+}}'\\ X_1'\\ X_2'\\ X_{\hat{-}}'
 &=e^{-ia^2P_2}
 \begin{pmatrix}
 X_{-2}\\ X_{-1}\\ X_{\hat{+}}\\ X_1\\ X_2\\ X_{\hat{-}}
-\end{pmatrix}
-=\begin{pmatrix}
+\end{pmatrix}\nonumber\\
+&=\begin{pmatrix}
 1 & - (a^{2})^{2} & 0 & 0 & - \sqrt{2} a^{2} & 0\\
 0 & 1 & 0 & 0 & 0 & 0\\
 0 & 0 & 1 & 0 & 0 & 0\\
@@ -1961,9 +1937,9 @@ X_{-1}\\ X_{\hat{+}}\\ X_1\\ X_2+\sqrt{2}a^2X_{-1}\\ X_{\hat{-}}
 \end{pmatrix}.
 \end{align}
 \begin{align}
-x_{\hat{+}}'=-\frac{1}{\sqrt{2}}\frac{X_{\hat{+}}}{X_{-1}}=x_{\hat{+}},\qquad
-x_{\hat{-}}'=-\frac{1}{\sqrt{2}}\frac{X_{\hat{-}}}{X_{-1}}=x_{\hat{-}},\qquad
-x^{\hat{+}\prime}=x^{\hat{+}}.
+x_{\hat{+}}'&=-\frac{1}{\sqrt{2}}\frac{X_{\hat{+}}}{X_{-1}}=x_{\hat{+}},\nonumber\\
+x_{\hat{-}}'&=-\frac{1}{\sqrt{2}}\frac{X_{\hat{-}}}{X_{-1}}=x_{\hat{-}},\nonumber\\
+x^{\hat{+}\prime}&=x^{\hat{+}}.
 \end{align}
 
 \subsection{Transverse interpolating boosts}
@@ -1972,6 +1948,7 @@ x^{\hat{+}\prime}=x^{\hat{+}}.
 
 Set $q_1=\sqrt{\mathbb{C}}\eta^{1}$. The transformation of the interpolating
 projective space-time vector by $\mathcal{D}^{\hat{1}}$ is
+\begin{widetext}
 \begin{align}
 \begin{pmatrix}
 X_{-2}'\\ X_{-1}'\\ X_{\hat{+}}'\\ X_1'\\ X_2'\\ X_{\hat{-}}'
@@ -1979,8 +1956,8 @@ X_{-2}'\\ X_{-1}'\\ X_{\hat{+}}'\\ X_1'\\ X_2'\\ X_{\hat{-}}'
 &=e^{-i\eta^{1}\mathcal{D}^{\hat{1}}}
 \begin{pmatrix}
 X_{-2}\\ X_{-1}\\ X_{\hat{+}}\\ X_1\\ X_2\\ X_{\hat{-}}
-\end{pmatrix}
-=\begin{pmatrix}
+\end{pmatrix}\nonumber\\
+&=\begin{pmatrix}
 1 & 0 & 0 & 0 & 0 & 0\\
 0 & 1 & 0 & 0 & 0 & 0\\
 0 & 0 & \cosh q_1 & \sqrt{\mathbb{C}}\sinh q_1 & 0 & 0\\
@@ -2000,6 +1977,7 @@ X_{\hat{-}}+\dfrac{\mathbb{S}(\cosh q_1-1)}{\mathbb{C}}X_{\hat{+}}
 +\dfrac{\mathbb{S}\sinh q_1}{\sqrt{\mathbb{C}}}X_1
 \end{pmatrix}.
 \end{align}
+\end{widetext}
 Therefore,
 \begin{align}
 x_{\hat{+}}'&=\cosh q_1\,x_{\hat{+}}
@@ -2020,6 +1998,7 @@ x^{\hat{+}\prime}
 
 With $q_2=\sqrt{\mathbb{C}}\eta^{2}$, the transformation of the interpolating
 projective space-time vector by $\mathcal{D}^{\hat{2}}$ is
+\begin{widetext}
 \begin{align}
 \begin{pmatrix}
 X_{-2}'\\ X_{-1}'\\ X_{\hat{+}}'\\ X_1'\\ X_2'\\ X_{\hat{-}}'
@@ -2027,8 +2006,8 @@ X_{-2}'\\ X_{-1}'\\ X_{\hat{+}}'\\ X_1'\\ X_2'\\ X_{\hat{-}}'
 &=e^{-i\eta^{2}\mathcal{D}^{\hat{2}}}
 \begin{pmatrix}
 X_{-2}\\ X_{-1}\\ X_{\hat{+}}\\ X_1\\ X_2\\ X_{\hat{-}}
-\end{pmatrix}
-=\begin{pmatrix}
+\end{pmatrix}\nonumber\\
+&=\begin{pmatrix}
 1 & 0 & 0 & 0 & 0 & 0\\
 0 & 1 & 0 & 0 & 0 & 0\\
 0 & 0 & \cosh q_2 & 0 & \sqrt{\mathbb{C}}\sinh q_2 & 0\\
@@ -2048,6 +2027,7 @@ X_{\hat{-}}+\dfrac{\mathbb{S}(\cosh q_2-1)}{\mathbb{C}}X_{\hat{+}}
 +\dfrac{\mathbb{S}\sinh q_2}{\sqrt{\mathbb{C}}}X_2 
 \end{pmatrix}.
 \end{align}
+\end{widetext}
 Hence,
 \begin{align}
 x_{\hat{+}}'&=\cosh q_2\,x_{\hat{+}}
@@ -2070,6 +2050,7 @@ x^{\hat{+}\prime}
 
 Let $r_1=\sqrt{\mathbb{C}}\phi^{1}$. The transformation of the interpolating
 projective space-time vector by $\mathcal{K}^{\hat{1}}$ is
+\begin{widetext}
 \begin{align}
 \begin{pmatrix}
 X_{-2}'\\ X_{-1}'\\ X_{\hat{+}}'\\ X_1'\\ X_2'\\ X_{\hat{-}}'
@@ -2077,8 +2058,8 @@ X_{-2}'\\ X_{-1}'\\ X_{\hat{+}}'\\ X_1'\\ X_2'\\ X_{\hat{-}}'
 &=e^{-i\phi^{1}\mathcal{K}^{\hat{1}}}
 \begin{pmatrix}
 X_{-2}\\ X_{-1}\\ X_{\hat{+}}\\ X_1\\ X_2\\ X_{\hat{-}}
-\end{pmatrix}
-=\begin{pmatrix}
+\end{pmatrix}\nonumber\\
+&=\begin{pmatrix}
 1 & 0 & 0 & 0 & 0 & 0\\
 0 & 1 & 0 & 0 & 0 & 0\\
 0 & 0 & 1 & \dfrac{\mathbb{S}\sin r_1}{\sqrt{\mathbb{C}}} & 0 & \dfrac{\mathbb{S}(1-\cos r_1)}{\mathbb{C}}\\
@@ -2098,6 +2079,7 @@ X_2\\
 -\sqrt{\mathbb{C}}\sin r_1\,X_1+\cos r_1\,X_{\hat{-}} 
 \end{pmatrix}.
 \end{align}
+\end{widetext}
 The transformed lower coordinates are
 \begin{align}
 x_{\hat{+}}'&=x_{\hat{+}}
@@ -2119,6 +2101,7 @@ x^{\hat{+}\prime}
 
 For $r_2=\sqrt{\mathbb{C}}\phi^{2}$, the transformation of the interpolating
 projective space-time vector by $\mathcal{K}^{\hat{2}}$ is
+\begin{widetext}
 \begin{align}
 \begin{pmatrix}
 X_{-2}'\\ X_{-1}'\\ X_{\hat{+}}'\\ X_1'\\ X_2'\\ X_{\hat{-}}'
@@ -2126,8 +2109,8 @@ X_{-2}'\\ X_{-1}'\\ X_{\hat{+}}'\\ X_1'\\ X_2'\\ X_{\hat{-}}'
 &=e^{-i\phi^{2}\mathcal{K}^{\hat{2}}}
 \begin{pmatrix}
 X_{-2}\\ X_{-1}\\ X_{\hat{+}}\\ X_1\\ X_2\\ X_{\hat{-}}
-\end{pmatrix}
-=\begin{pmatrix}
+\end{pmatrix}\nonumber\\
+&=\begin{pmatrix}
 1 & 0 & 0 & 0 & 0 & 0\\
 0 & 1 & 0 & 0 & 0 & 0\\
 0 & 0 & 1 & 0 & \dfrac{\mathbb{S}\sin r_2}{\sqrt{\mathbb{C}}} & \dfrac{\mathbb{S}(1-\cos r_2)}{\mathbb{C}}\\
@@ -2147,6 +2130,7 @@ X_1\\
 -\sqrt{\mathbb{C}}\sin r_2\,X_2+\cos r_2\,X_{\hat{-}} 
 \end{pmatrix}.
 \end{align}
+\end{widetext}
 \begin{align}
 x_{\hat{+}}'&=x_{\hat{+}}
  +\frac{\mathbb{S}\sin r_2}{\sqrt{\mathbb{C}}}x_2
@@ -2157,7 +2141,6 @@ x^{\hat{+}\prime}
 &=\mathbb{C}x_{\hat{+}}'+\mathbb{S}x_{\hat{-}}'
 =x^{\hat{+}}.
 \end{align}
-\end{widetext}
 
 \bibliography{BibTeXList}
 
