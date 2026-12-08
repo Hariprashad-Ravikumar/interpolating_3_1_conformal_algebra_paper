@@ -2,6 +2,7 @@
 
 \usepackage{graphicx}  % needed by the turnpage environment
 \usepackage{bbm}
+\usepackage{mathtools} % \splitfrac: two-line numerators in (B29), (B32)
 \usepackage{adjustbox}
 \usepackage{booktabs}
 \usepackage{makecell}
@@ -1704,13 +1705,13 @@ space-time vector by $K_{3}$ is
 On space-time, this transformation gives
 \begin{align}
     x_{\hat{+}}'&=\frac{-1}{\sqrt{2}}\frac{{X}_{{\hat{+}}}'}{ {X}_{-1}'}\\
-    &=\frac{-1}{\sqrt{2}}\frac{((\cosh{\eta_{3}}+\mathbb{S}\sinh{\eta_{3}}){X}_{\hat{+}}-(\mathbb{C}\sinh{\eta_{3}}){X}_{\hat{-}})}{{X}_{-1}}\\
+    &=\frac{-1}{\sqrt{2}}\frac{\splitfrac{((\cosh{\eta_{3}}+\mathbb{S}\sinh{\eta_{3}}){X}_{\hat{+}}}{{}-(\mathbb{C}\sinh{\eta_{3}}){X}_{\hat{-}})}}{{X}_{-1}}\\
     x_{\hat{+}}'&=(\cosh{\eta_{3}}+\mathbb{S}\sinh{\eta_{3}}){x}_{\hat{+}}-(\mathbb{C}\sinh{\eta_{3}}){x}_{\hat{-}}
 \end{align}
 and
 \begin{align}
     x_{\hat{-}}'&=\frac{-1}{\sqrt{2}}\frac{{X}_{{\hat{-}}}'}{ {X}_{-1}'}\\
-    &=\frac{-1}{\sqrt{2}}\frac{(-(\mathbb{C}\sinh{\eta_{3}}){X}_{\hat{+}}+(\cosh{\eta_{3}}-\mathbb{S}\sinh{\eta_{3}}){X}_{\hat{-}})}{{X}_{-1}}\\
+    &=\frac{-1}{\sqrt{2}}\frac{\splitfrac{(-(\mathbb{C}\sinh{\eta_{3}}){X}_{\hat{+}}}{{}+(\cosh{\eta_{3}}-\mathbb{S}\sinh{\eta_{3}}){X}_{\hat{-}})}}{{X}_{-1}}\\
     x_{\hat{-}}'&=-(\mathbb{C}\sinh{\eta_{3}}){x}_{\hat{+}}+(\cosh{\eta_{3}}-\mathbb{S}\sinh{\eta_{3}}){x}_{\hat{-}}
 \end{align}
 hence
