@@ -36,8 +36,9 @@
 \newcommand\evenbalance{\let\balance@two\balance@two@even}
 \newcommand\defaultbalance{\let\balance@two\balance@two@default}
 % Layout only: let columns and pages end short instead of stretching the
-% space around displays (used for the matrix-heavy Appendix B).
-\newcommand\raggedcolumns{\@booleantrue\raggedcolumn@sw\raggedbottom}
+% space around displays (used for the matrix-heavy Appendix B). With ragged
+% bottoms a negative break bonus before headings would empty whole columns, so it is 0.
+\newcommand\raggedcolumns{\@booleantrue\raggedcolumn@sw\raggedbottom\@secpenalty\z@}
 % Layout only: forbid a column break between a display and the heading after
 % it, so the space above the heading is not discarded; \breakbeforeheading restores it.
 \newcount\secpenalty@saved \newcount\postdisplaypenalty@saved
@@ -65,7 +66,7 @@
  \loopwhile{%
   \setbox\z@\copy\@ne\setbox\tw@\vsplit\z@ to\dimen@
   \remove@depth\z@\remove@depth\tw@
-  \@ifdim{\ht\z@>\z@}{%
+  \@ifdim{\ht\z@>\z@}{\@ifdim{\ht\tw@>\z@}}{\false@sw}{%
    \@tempdima\ht\tw@\advance\@tempdima-\ht\z@\@ifdim{\@tempdima<\z@}{\@tempdima-\@tempdima}{}%
    \@ifdim{\@tempdima<\balbest@max}{\balbest@max\@tempdima\balbest@dim\dimen@}{}%
   }{}%
@@ -92,17 +93,10 @@
  \@ifdim{\balbest@dim>\z@}{%
   \setbox\z@\copy\@ne\setbox\tw@\vsplit\z@ to\balbest@dim
   \remove@depth\z@\remove@depth\tw@
- }{}%
- \@ifdim{\ht\z@=\z@}{%
-  \@ifdim{\ht\tw@=\z@}%
  }{%
-  \true@sw
- }%
- {%
- }{%
-  \setbox\tw@\box#1%
-  \setbox\z@ \box#2%
-  \global\setbox\footsofar\box\thr@@
+  % no split leaves material in both columns: keep it all in the left one
+  \setbox\tw@\copy\@ne\remove@depth\tw@
+  \setbox\z@\vbox{}%
  }%
  \setbox\tw@\vbox{\unvbox\tw@\vskip\z@skip}%
  \setbox\z@ \vbox{\unvbox\z@ \vskip\z@skip}%
@@ -995,6 +989,7 @@ $\delta \to 0$ and $\delta \to \pi/4$, we find the corresponding kinematic gener
         %\centering
         \caption{Transformation of interpolating time under each conformal generator in $(3+1)$ dimensions. Each row denotes a one-parameter transformation $X'=e^{-i\lambda_G G}X$, with the parameter associated with the displayed generator $G$: $b^{\hat{\pm}}$, $b^1$, and $b^2$ for special conformal transformations; $a^{\hat{\pm}}$, $a^1$, and $a^2$ for translations; $\alpha_{\hat{\pm}}$ for $D_{\hat{\pm}}$; $\eta^1$ and $\eta^2$ for $\mathcal{D}^{\hat{1}}$ and $\mathcal{D}^{\hat{2}}$; $\phi^1$ and $\phi^2$ for $\mathcal{K}^{\hat{1}}$ and $\mathcal{K}^{\hat{2}}$; and $\theta$ for $J^3$. The interpolating parameter between IFD and LFD is $\delta$.}
         \label{tablexprime}
+        \centering\setlength{\tabcolsep}{6pt}
         {%
         \begin{tabular}{|c||c|c|}
         \hline
@@ -1123,6 +1118,7 @@ $\delta \to 0$ and $\delta \to \pi/4$, we find the corresponding kinematic gener
 
 \newcommand{\KinematicGeneratorTable}{%
     \begin{table*}
+    \caption{\label{tab:Kinematic_and_dynamic_generators_for_different_interoplation_angles_conformal1+1}Kinematic and dynamic conformal generators for different interpolation angles in $(3+1)$ dimensions. Here, kinematic means that the interpolating time is unchanged up to a scale factor independent of the spacetime coordinates. {Here $K_3$ denotes the longitudinal boost and $\mathfrak{K}_3$ the longitudinal special conformal generator.}}
     \setlength{\tabcolsep}{3pt}
     {%
     \begin{tabular}{lcc}
@@ -1135,7 +1131,6 @@ $\delta \to 0$ and $\delta \to \pi/4$, we find the corresponding kinematic gener
 	 %\hline
       \end{tabular}%
     }
-    \caption{\label{tab:Kinematic_and_dynamic_generators_for_different_interoplation_angles_conformal1+1}Kinematic and dynamic conformal generators for different interpolation angles in $(3+1)$ dimensions. Here, kinematic means that the interpolating time is unchanged up to a scale factor independent of the spacetime coordinates. {Here $K_3$ denotes the longitudinal boost and $\mathfrak{K}_3$ the longitudinal special conformal generator.}}
 \end{table*}%
 }
 %
@@ -1336,6 +1331,7 @@ Using the dictionary in Eq.~\eqref{eq:ifd-dirac-dictionary}, the explicit $4\tim
 
 \interdisplaylinepenalty=10000
 \raggedcolumns
+\evenbalance
 \section{Derivation of the Interpolating-Time Transformations}
 \label{app:interpolating-time-derivations}
 
