@@ -34,6 +34,9 @@
 \let\balance@two@default\balance@two
 \newcommand\evenbalance{\let\balance@two\balance@two@even}
 \newcommand\defaultbalance{\let\balance@two\balance@two@default}
+% Layout only: let columns and pages end short instead of stretching the
+% space around displays (used for the matrix-heavy Appendix B).
+\newcommand\raggedcolumns{\@booleantrue\raggedcolumn@sw\raggedbottom}
 \def\balance@two@even#1#2{%
  \setbox\thr@@\copy\footsofar
  \setbox\@ne\vbox\bgroup
@@ -1324,6 +1327,7 @@ Using the dictionary in Eq.~\eqref{eq:ifd-dirac-dictionary}, the explicit $4\tim
 
 
 \interdisplaylinepenalty=10000
+\raggedcolumns
 \section{Derivation of the Interpolating-Time Transformations}
 \label{app:interpolating-time-derivations}
 
