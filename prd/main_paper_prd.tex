@@ -74,7 +74,8 @@ M_{\mu\nu}&=i\left(x_{\mu}\partial_{\nu}-x_{\nu}\partial_{\mu}\right) &&\text{(r
 &&&\text{Lorentz transformations)},\nonumber\\
 D&=ix_{\mu}\partial^{\mu} &&\text{(dilatation)},\nonumber\\
 \mathfrak{K}_{\mu}&=i\left(2x_{\mu}x_{\nu}\partial^{\nu}-x^2\partial_{\mu}\right) &&\text{(special conformal}\nonumber\\
-&&&\text{transformations (SCT))}.
+&&&\text{transformations}\nonumber\\
+&&&\text{(SCT))}.
 \end{align}
 Their corresponding infinitesimal coordinate variations are $\epsilon^{\mu}(x)=a^{\mu}$, $\epsilon^{\mu}(x)=M^{\mu}_{~\nu}x^{\nu}$, $\epsilon^{\mu}(x)=\lambda x^{\mu}$, and $\epsilon^{\mu}(x)=2(b\cdot x)x^{\mu}-x^2b^{\mu}$, respectively. In finite form, the SCT is
 \begin{align}
@@ -347,7 +348,8 @@ Now, we extend the interpolating Poincar\'e algebra discussed in the previous se
 To find the $6\times6$ projective spacetime representations in the interpolating form, it is convenient to extend the $4\times4$ involutory matrix $\mathcal{R}^{\muT}_{\phantom{\mu}{\nu}}$ introduced in Eq.(\ref{eqn:interpolation_angle_definition}) to the  
  $6\times6$ {involutory} transformation matrix $(\mathcal{R}_{\hat{a}}^{\phantom{b}{b}})_{6\times6}$ given by
 \begin{align}
-    (\mathcal{R}_{\hat{a}}^{\phantom{b}{b}})_{6\times6}=(\mathcal{R}_{\hat{a}}^{\phantom{b}{b}})^T_{6\times6}=\begin{pmatrix}
+    (\mathcal{R}_{\hat{a}}^{\phantom{b}{b}})_{6\times6}&=(\mathcal{R}_{\hat{a}}^{\phantom{b}{b}})^T_{6\times6}\nonumber\\
+    &=\begin{pmatrix}
     1&0&0&0&0&0\\
     0&1&0&0&0&0\\
     0&0&\cos{\delta}&0&0&\sin{\delta}\\
@@ -358,8 +360,9 @@ To find the $6\times6$ projective spacetime representations in the interpolating
     \label{Rmatrix}
 \end{align}
 and apply it to Eq.\eqref{Jab}. Then, the interpolation form of the antisymmetric tensor of conformal generators, $J_{\hat{a}\hat{b}}$, can be found from the unitary-type transformation given by  $J_{\hat{a}\hat{b}}=\mathcal{R}_{\hat{a}}^{~{c}}J_{cd}\mathcal{R}_{~\hat{b}}^{{d}}$. The explicit computation leads to $J_{\hat{a}\hat{b}}$ as given by
-\begin{align}
-    J_{\hat{a}\hat{b}}&=\begin{pmatrix}
+\begin{multline}
+    J_{\hat{a}\hat{b}}\\
+    =\begin{pmatrix}
     0&-D&-\frac{\mathfrak{K}^{\hat{+}}}{\sqrt{2}}&-\frac{\mathfrak{K}_1}{\sqrt{2}}&-\frac{\mathfrak{K}_2}{\sqrt{2}}&-\frac{\mathfrak{K}^{\hat{-}}}{\sqrt{2}}\\
     D&0&\frac{P_{\hat{+}}}{\sqrt{2}}&\frac{P_{1}}{\sqrt{2}}&\frac{P_{2}}{\sqrt{2}}&\frac{P_{\hat{-}}}{\sqrt{2}}\\
     \frac{\mathfrak{K}^{\hat{+}}}{\sqrt{2}}&-\frac{P_{\hat{+}}}{\sqrt{2}}&0 & {\mathcal{D}}^{\itP{1}} & {\mathcal{D}}^{\itP{2}} & -K_3\\
@@ -368,11 +371,12 @@ and apply it to Eq.\eqref{Jab}. Then, the interpolation form of the antisymmetri
     \frac{\mathfrak{K}^{\hat{-}}}{\sqrt{2}}&-\frac{P_{\hat{-}}}{\sqrt{2}}&K_3 & {\mathcal{K}}^{\itP{1}} & {\mathcal{K}}^{\itP{2}} & 0
   \end{pmatrix}_{(6\times6)}
   \label{Jhat+hat-} ,
-\end{align}
+\end{multline}
 where $J_{\hat{a}\hat{b}}=-J_{\hat{b}\hat{a}}$ and $\hat{a},\hat{b}\in\{-2,-1,\hat{+},1,2,\hat{-}\}$.  
 The simplified interpolating conformal algebra is then given by
   \begin{align}
-      \left[J_{{\hat{a}}{\hat{b}}},J_{{\hat{c}}{\hat{d}}}\right]=-i\left(g_{{\hat{b}}{\hat{d}}}J_{{\hat{a}}{\hat{c}}}-g_{{\hat{b}}{\hat{c}}}J_{{\hat{a}}{\hat{d}}}+g_{{\hat{a}}{\hat{c}}}J_{{\hat{b}}{\hat{d}}}-g_{{\hat{a}}{\hat{d}}}J_{{\hat{b}}{\hat{c}}}\right),
+      \left[J_{{\hat{a}}{\hat{b}}},J_{{\hat{c}}{\hat{d}}}\right]&=-i\left(g_{{\hat{b}}{\hat{d}}}J_{{\hat{a}}{\hat{c}}}-g_{{\hat{b}}{\hat{c}}}J_{{\hat{a}}{\hat{d}}}\right.\nonumber\\
+      &\qquad\left.{}+g_{{\hat{a}}{\hat{c}}}J_{{\hat{b}}{\hat{d}}}-g_{{\hat{a}}{\hat{d}}}J_{{\hat{b}}{\hat{c}}}\right),
       \label{simplesrint}
   \end{align}
 where
@@ -687,8 +691,10 @@ The generator representation $(J_{\hat{c}\hat{d}})^{\hat{a}}_{~\hat{b}}$ can be 
 where $(J_{{\hat{c}}{\hat{d}}})^{{\hat{a}}{\hat{b}}}=i(g_{\hat{c}}^{~~\hat{a}} g_{\hat{d}}^{~~\hat{b}}-g_{\hat{c}}^{~~\hat{b}} g_{\hat{d}}^{~~\hat{a}})$. {Here $g_{\hat{c}}^{~\hat{a}}=\delta_{\hat{c}}^{\hat{a}}$ is the Kronecker delta, so that, lowering the indices with the metric of Eq.~\eqref{metricghat}, $(J_{\hat{c}\hat{d}})_{\hat{a}\hat{b}}=i(g_{\hat{a}\hat{c}}g_{\hat{b}\hat{d}}-g_{\hat{b}\hat{c}}g_{\hat{a}\hat{d}})$.} The representation matrices of the conformal generators are defined by taking the first index as a superscript and the second as a subscript:
 
 \begin{eqnarray}
-    (D_{\hat{+}})^{\hat{a}}_{~\hat{b}}&&\equiv -\cos{\delta}(J_{-2-1})^{\hat{a}}_{~\hat{b}}-\sin{\delta}(J_{\hat{+}\hat{-}})^{\hat{a}}_{~\hat{b}}~;\nonumber\\
-    (D_{\hat{-}})^{\hat{a}}_{~\hat{b}}&&\equiv -\sin{\delta}(J_{-2-1})^{\hat{a}}_{~\hat{b}}+\cos{\delta}(J_{\hat{+}\hat{-}})^{\hat{a}}_{~\hat{b}}~;\nonumber\\
+    (D_{\hat{+}})^{\hat{a}}_{~\hat{b}}&&\equiv -\cos{\delta}(J_{-2-1})^{\hat{a}}_{~\hat{b}}\nonumber\\
+    &&\qquad{}-\sin{\delta}(J_{\hat{+}\hat{-}})^{\hat{a}}_{~\hat{b}}~;\nonumber\\
+    (D_{\hat{-}})^{\hat{a}}_{~\hat{b}}&&\equiv -\sin{\delta}(J_{-2-1})^{\hat{a}}_{~\hat{b}}\nonumber\\
+    &&\qquad{}+\cos{\delta}(J_{\hat{+}\hat{-}})^{\hat{a}}_{~\hat{b}}~;\nonumber\\
     \frac{-(\mathfrak{K}^{\hat{\mu}})^{\hat{a}}_{~\hat{b}}}{\sqrt{2}}&&\equiv (J_{-2\hat{\mu}})^{\hat{a}}_{~\hat{b}}~;\nonumber\\
     \frac{(P_{\hat{\mu}})^{\hat{a}}_{~\hat{b}}}{\sqrt{2}}&&\equiv (J_{-1\hat{\mu}})^{\hat{a}}_{~\hat{b}}~;\nonumber\\
     (\mathcal{D}^{\hat{i}})^{\hat{a}}_{~\hat{b}}&&\equiv (J_{\hat{+}i})^{\hat{a}}_{~\hat{b}}~;\nonumber\\(\mathcal{K}^{\hat{i}})^{\hat{a}}_{~\hat{b}}&&\equiv (J_{\hat{-}i})^{\hat{a}}_{~\hat{b}}~;\nonumber\\
@@ -1099,7 +1105,7 @@ The National Energy Research Scientific Computing Center (NERSC) supported by th
 The Dirac matrices obey the Clifford algebra
 \begin{align}
 \{\gamma^\mu,\gamma^\nu\}=2g^{\mu\nu}\mathbbm{1},\qquad
-\gamma_\mu=g_{\mu\nu}\gamma^\nu,\qquad
+\gamma_\mu=g_{\mu\nu}\gamma^\nu,\nonumber\\
 \gamma_5=i\gamma^0\gamma^1\gamma^2\gamma^3,
 \end{align}
 where $\mathbbm{1}$ is the $4\times 4$ identity matrix. While this algebra and the resulting isomorphism hold for any general basis, we use the standard Dirac basis as an explicit example. The explicit $4\times 4$ matrix representations are provided below. The following dictionary realizes all fifteen IFD conformal generators
@@ -1110,8 +1116,8 @@ P_\mu&=\frac{i}{2}(\mathbbm{1}+\gamma_5)\gamma_\mu,
 D&={-}\frac{i}{2}\gamma_5,
 &K^i&=\frac{i}{2}\gamma_i\gamma_0,\qquad i=1,2,3,\nonumber\\
 J^1&=\frac{i}{2}\gamma_2\gamma_3,
-&J^2&=\frac{i}{2}\gamma_3\gamma_1,
-\qquad J^3=\frac{i}{2}\gamma_1\gamma_2.
+&J^2&=\frac{i}{2}\gamma_3\gamma_1,\nonumber\\
+J^3&=\frac{i}{2}\gamma_1\gamma_2.
 \label{eq:ifd-dirac-dictionary}
 \end{align}
 {Here $\gamma_\mu=g_{\mu\nu}\gamma^\nu$, so $\gamma_i=-\gamma^i$; e.g.\ $K^1=\frac{i}{2}\gamma_1\gamma_0=-\frac{i}{2}\gamma^1\gamma^0$.} The longitudinal generator in the projective array has the lowered-index
