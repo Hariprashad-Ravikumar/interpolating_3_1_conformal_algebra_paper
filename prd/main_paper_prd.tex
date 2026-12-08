@@ -37,6 +37,13 @@
 % Layout only: let columns and pages end short instead of stretching the
 % space around displays (used for the matrix-heavy Appendix B).
 \newcommand\raggedcolumns{\@booleantrue\raggedcolumn@sw\raggedbottom}
+% Layout only: forbid a column break between a display and the heading after
+% it, so the space above the heading is not discarded; \breakbeforeheading restores it.
+\newcount\secpenalty@saved \newcount\postdisplaypenalty@saved
+\newcommand\nobreakbeforeheading{\secpenalty@saved\@secpenalty\@secpenalty\@M
+ \postdisplaypenalty@saved\postdisplaypenalty\postdisplaypenalty\@M}
+\newcommand\breakbeforeheading{\@secpenalty\secpenalty@saved
+ \postdisplaypenalty\postdisplaypenalty@saved}
 \def\balance@two@even#1#2{%
  \setbox\thr@@\copy\footsofar
  \setbox\@ne\vbox\bgroup
@@ -2077,6 +2084,7 @@ x_{\hat{-}}'&=x_{\hat{-}}
  +\frac{\mathbb{S}\sinh q_1}{\sqrt{\mathbb{C}}}x_1.
 \end{align}
 Using the interpolating metric to raise the index gives
+\nobreakbeforeheading
 \begin{align}
 x^{\hat{+}\prime}
 &=\cosh q_1\,x^{\hat{+}}
@@ -2085,6 +2093,7 @@ x^{\hat{+}\prime}
 \end{align}
 
 \subsubsection{\texorpdfstring{$\mathcal{D}^{\hat{2}}$}{D2}}
+\breakbeforeheading
 
 With $q_2=\sqrt{\mathbb{C}}\eta^{2}$, the transformation of the interpolating
 projective space-time vector by $\mathcal{D}^{\hat{2}}$ is
