@@ -44,9 +44,6 @@
 \newcount\secpenalty@saved \newcount\postdisplaypenalty@saved
 \newcommand\nobreakbeforeheading{\secpenalty@saved\@secpenalty\@secpenalty\@M
  \postdisplaypenalty@saved\postdisplaypenalty\postdisplaypenalty\@M}
-% Layout only: from here on, set pages holding only floats at the top instead
-% of centring them (used for the float page before the appendices).
-\newcommand\floatpagetop{\setlength\@fptop{0pt}}
 \newcommand\breakbeforeheading{\@secpenalty\secpenalty@saved
  \postdisplaypenalty\postdisplaypenalty@saved}
 \def\balance@two@even#1#2{%
@@ -1188,8 +1185,7 @@ This work was supported by the U.S. Department of Energy (Grant No. DE-FG02-03ER
 The National Energy Research Scientific Computing Center (NERSC) supported by the Office of Science of the U.S. Department of Energy under Contract No. DE-AC02-05CH11231 is also acknowledged. 
 \end{acknowledgments}
 
-\floatpagetop
-\clearpage
+\newpage
 \raggedcolumns
 \appendix
 \setcounter{section}{0}
