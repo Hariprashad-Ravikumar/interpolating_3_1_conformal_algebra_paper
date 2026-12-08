@@ -26,6 +26,83 @@
 \newcommand{\Qq}{\mathbb{Q}}
 \def\wh{\hat}
 
+% Layout only: REVTeX's column balancing before a widetext keeps the last split
+% its search tried; this variant keeps the most even split the search found.
+% Used only where the default leaves a column visibly short (\evenbalance).
+\makeatletter
+\newdimen\balbest@max \newdimen\balbest@dim
+\let\balance@two@default\balance@two
+\newcommand\evenbalance{\let\balance@two\balance@two@even}
+\newcommand\defaultbalance{\let\balance@two\balance@two@default}
+\def\balance@two@even#1#2{%
+ \setbox\thr@@\copy\footsofar
+ \setbox\@ne\vbox\bgroup
+  \@ifvoid{#1}{}{%
+   \recover@column#1\footsofar\column@recovered\footins@recovered
+   \@ifvoid{#2}{}{\marry@baselines}%
+  }%
+  \@ifvoid{#2}{}{%
+   \recover@column#2\footsofar\column@recovered\footins@recovered
+  }%
+ \egroup
+ \dimen@\ht\@ne\divide\dimen@\tw@
+ \dimen@i\dimen@
+ \vbadness\@M
+ \vfuzz\maxdimen
+ \splittopskip\topskip
+ \balbest@max\maxdimen \balbest@dim\z@
+ \loopwhile{%
+  \setbox\z@\copy\@ne\setbox\tw@\vsplit\z@ to\dimen@
+  \remove@depth\z@\remove@depth\tw@
+  \@ifdim{\ht\z@>\z@}{%
+   \@tempdima\ht\tw@\advance\@tempdima-\ht\z@\@ifdim{\@tempdima<\z@}{\@tempdima-\@tempdima}{}%
+   \@ifdim{\@tempdima<\balbest@max}{\balbest@max\@tempdima\balbest@dim\dimen@}{}%
+  }{}%
+  \dimen@ii\ht\tw@\advance\dimen@ii-\ht\z@
+  \dimen@i=.5\dimen@i
+  \@ifdim{\dimen@ii<.5\p@}{%
+   \@ifdim{\dimen@ii>-.5\p@}%
+  }{%
+   \false@sw
+  }%
+  {%
+   \true@sw
+  }{%
+   \@ifdim{\dimen@i<.5\p@}%
+  }%
+  {%
+   \false@sw
+  }%
+  {%
+   \advance\dimen@\@ifdim{\dimen@ii<\z@}{}{-}\dimen@i
+   \true@sw
+  }%
+ }%
+ \@ifdim{\balbest@dim>\z@}{%
+  \setbox\z@\copy\@ne\setbox\tw@\vsplit\z@ to\balbest@dim
+  \remove@depth\z@\remove@depth\tw@
+ }{}%
+ \@ifdim{\ht\z@=\z@}{%
+  \@ifdim{\ht\tw@=\z@}%
+ }{%
+  \true@sw
+ }%
+ {%
+ }{%
+  \setbox\tw@\box#1%
+  \setbox\z@ \box#2%
+  \global\setbox\footsofar\box\thr@@
+ }%
+ \setbox\tw@\vbox{\unvbox\tw@\vskip\z@skip}%
+ \setbox\z@ \vbox{\unvbox\z@ \vskip\z@skip}%
+ \set@colht
+ \dimen@\ht\z@\@ifdim{\dimen@<\ht\tw@}{\dimen@\ht\tw@}{}%
+ \@ifdim{\dimen@>\@colroom}{\dimen@\@colroom}{}%
+ \setbox#1\vbox to\dimen@{\unvbox\tw@\unskip\raggedcolumn@skip}%
+ \setbox#2\vbox to\dimen@{\unvbox\z@ \unskip\raggedcolumn@skip}%
+}%
+\makeatother
+
 \begin{document}
 
 \title{Interpolating conformal algebra in \texorpdfstring{$(3+1)$}{TEXT} dimensions between the instant form and the light-front form of relativistic dynamics}
@@ -1123,6 +1200,7 @@ J^3&=\frac{i}{2}\gamma_1\gamma_2.
 {Here $\gamma_\mu=g_{\mu\nu}\gamma^\nu$, so $\gamma_i=-\gamma^i$; e.g.\ $K^1=\frac{i}{2}\gamma_1\gamma_0=-\frac{i}{2}\gamma^1\gamma^0$.} The longitudinal generator in the projective array has the lowered-index
 form $K_3=-K^3$. Substitution of Eq.~\eqref{eq:ifd-dirac-dictionary} into
 Eq.~\eqref{Jab} yields the following representation which we denote as $\rho_\gamma(J_{ab})$: \cite{Dirac1936, Hepner1962, Weinberg_2010}
+\evenbalance
 \begin{widetext}
 \begin{align}
 \rho_\gamma(J_{ab})=\frac{i}{2}
@@ -1137,6 +1215,7 @@ Eq.~\eqref{Jab} yields the following representation which we denote as $\rho_\ga
 \label{eq:ifd-dirac-jab}
 \end{align}
 \end{widetext}
+\defaultbalance
 For example, $\rho_\gamma(J_{-2,-1})={+}i\gamma_5/2=-D$ and the
 translation and special-conformal entries reproduce
 $J_{-1,\mu}=P_\mu/\sqrt{2}$ and
