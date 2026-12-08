@@ -27,6 +27,8 @@
 \newcommand{\Qq}{\mathbb{Q}}
 \def\wh{\hat}
 
+% Layout only: allow Tables VII/VIII and IX to share the top of one page.
+\setcounter{dbltopnumber}{3}\renewcommand\dbltopfraction{.9}
 % Layout only: REVTeX's column balancing before a widetext keeps the last split
 % its search tried; this variant keeps the most even split the search found.
 % Used only where the default leaves a column visibly short (\evenbalance).
@@ -1030,7 +1032,7 @@ $\delta \to 0$ and $\delta \to \pi/4$, we find the corresponding kinematic gener
     \end{table*}
 
 \newcommand{\IFDTimeTable}{%
-    \begin{table}[!htbp]
+    \begin{minipage}[t]{0.48\textwidth}
       \centering
         \caption{Transformation of the IFD time in $(3+1)$d}
         \label{tablex0prime}
@@ -1071,11 +1073,11 @@ $\delta \to 0$ and $\delta \to \pi/4$, we find the corresponding kinematic gener
                \rule{0pt}{16pt} $J^{1}$ & $ x^{{0}\prime}=x^{{0}}$ \\
                \hline
         \end{tabular}
-    \end{table}%
+    \end{minipage}%
 }
 
 \newcommand{\LFDTimeTable}{%
-    \begin{table}[!htbp]
+    \begin{minipage}[t]{0.48\textwidth}
         \centering
         \caption{Transformation of LFD time in $(3+1)$d. {The first two rows are the $\delta\to\pi/4$ limits of the $\mathfrak{K}^{\hat{\pm}}$ rows of Table~\ref{tablexprime}; since $\mathfrak{K}^{\hat{\pm}}\to\mathfrak{K}_{\mp}$ with $\mathfrak{K}_{\pm}=(\mathfrak{K}_0\mp\mathfrak{K}_3)/\sqrt{2}$ (Table~\ref{tab:generator_limits}), $\mathfrak{K}_{-}$ is paired with $b^{+}$ and $\mathfrak{K}_{+}$ with $b^{-}$.}}
         \label{tablexplusprime}
@@ -1116,7 +1118,7 @@ $\delta \to 0$ and $\delta \to \pi/4$, we find the corresponding kinematic gener
                \rule{0pt}{16pt}$-E^{2}$ & $ x^{{+}\prime}=x^{{+}}$ \\
                \hline
         \end{tabular}
-    \end{table}%
+    \end{minipage}%
 }
 
 \newcommand{\KinematicGeneratorTable}{%
@@ -1147,14 +1149,15 @@ in Table VII of Ref.~\cite{Ji-Hari-2026-PRD} as corrected
 in Table~\ref{tablex0prime} of the present paper.} of Ref.~\cite{Ji-Hari-2026-PRD}.} 
 Consistent with Table~\ref{tablexprime}, the seven kinematic generators are $\mathcal{K}^{\hat{1}}=-J^{2}$, $\mathcal{K}^{\hat{2}}=J^{1}$, $J^{3}$, $P^{1}$, $P^{2}$, $P^{3}=-P_{3}$, and $D$.
 
-\IFDTimeTable
+\begin{table*}
+\IFDTimeTable\hfill\LFDTimeTable
+\end{table*}
 
 In the limit to $\delta=\pi/4$, i.e., the LFD ($\mathbb{C}=0;~\mathbb{S}=1$), we find the results shown in Table~\ref{tablexplusprime} for the transformed $x^{+\prime}$ for each $(3+1)$d conformal generator. The eight kinematic generators are $\mathcal{K}^{\hat{1}}=-E^{1}$, $\mathcal{K}^{\hat{2}}=-E^{2}$, $J^{3}$, $P^{1}$, $P^{2}$, $P_{-}=\frac{P_{0}-P_{3}}{\sqrt{2}}$, $D_{+}=\frac{(D+K_3)}{\sqrt{2}}$, and $D_{-}=\frac{(D-K_3)}{\sqrt{2}}$. Equivalently, the latter two generators span the kinematic directions $D$ and $K_3$, where $K_3=\left(D_{\hat{+}}s-D_{\hat{-}}c\right)=J_{\hat{-}\hat{+}}$ at $\delta=\pi/4$. {For $\mathcal{D}^{\hat{1}}$ and $\mathcal{D}^{\hat{2}}$, the entries of Table~\ref{tablexprime} contain $1/\sqrt{\mathbb{C}}$ and $\mathbb{S}/\mathbb{C}$, which separately diverge as $\delta\to\pi/4$ ($\mathbb{C}\to0$). The combinations are nevertheless finite, since $\cosh(\sqrt{\mathbb{C}}\eta^{i})=1+\tfrac{1}{2}\mathbb{C}(\eta^{i})^2+\mathcal{O}(\mathbb{C}^2)$ and $\sinh(\sqrt{\mathbb{C}}\eta^{i})/\sqrt{\mathbb{C}}=\eta^{i}+\mathcal{O}(\mathbb{C})$ ($i=1,2$). Hence, in the LFD limit, $x^{\hat{+}\prime}\to x^{+}+\tfrac{1}{2}(\eta^{i})^2x^{-}+\eta^{i}x_{i}$, in agreement with the $-F^{i}$ rows of Table~\ref{tablexplusprime}.}
 { 
 The matrices in Eqs.\eqref{A100}, \eqref{A104}, \eqref{A108} and \eqref{A112} also stay finite in the same limit.}
 
 
-\LFDTimeTable
 
 Finally, we may contrast the behavior of the special conformal transformations (SCT) between IFD and LFD in $(3+1)$ dimensions with the $(1+1)$ dimensional case. In $(1+1)$ dimensions, the transverse coordinates vanish ($\vec{x}^{\perp} = 0$), and the transformation under $\mathfrak{K}_{-}$ simplifies to $x^{+\prime} = x^{+}$, making it an additional kinematic generator for LFD. However, in $(3+1)$ dimensions, the presence of the transverse term $\vec{x}^{\perp}\cdot\vec{x}^{\perp}$ in the numerator of $x^{+\prime}$ ({as shown in Table~\ref{tablexplusprime}}) means that the light-front time is no longer invariant under $\mathfrak{K}_{-}$. Consequently, $\mathfrak{K}_{-}$ in LFD transforms from being kinematic in $(1+1)$d to becoming dynamical in $(3+1)$d.
 However, the longitudinal boost $K_3$
@@ -1166,6 +1169,9 @@ As summarized in Table~\ref{tab:Kinematic_and_dynamic_generators_for_different_i
 
 %As a result, when moving from IFD to LFD in $(3+1)$ dimensions, the kinematic subalgebra gains the longitudinal-boost direction $K_3$. 
 
+\onecolumngrid
+\newpage
+\twocolumngrid
 \section{Summary and Conclusion}
 \label{summary-conclusion}
 
