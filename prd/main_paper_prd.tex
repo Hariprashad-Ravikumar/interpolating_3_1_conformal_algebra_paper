@@ -14,13 +14,22 @@
 \hypersetup{pdftitle={Interpolating Conformal Algebra in (3+1) Dimensions Between the Instant Form and the Light-Front Form of Relativistic Dynamics},pdfauthor={Hariprashad Ravikumar and Chueng-Ryong Ji}}
 % Mark the pages that hold Tables II, IV and V as landscape in the PDF (/Rotate 90):
 % the table content is turned by turnpage; the viewer then shows the page upright, wide.
+% On those pages the page number is moved so that it also reads upright in the landscape view.
 \makeatletter
 \def\LSpages{,}
 \newcommand{\markrotatedpage}{\write\@auxout{\string\g@addto@macro\string\LSpages{\the\c@page,}}}
-\AddToHook{shipout/before}{%
+\newcommand{\LS@testrot}{%
   \edef\LS@cur{,\number\c@page,}%
-  \edef\LS@tmp{\noexpand\in@{\LS@cur}{\LSpages}}\LS@tmp
+  \edef\LS@tmp{\noexpand\in@{\LS@cur}{\LSpages}}\LS@tmp}
+\AddToHook{shipout/before}{%
+  \LS@testrot
   \ifin@\global\pdfpageattr{/Rotate 90}\else\global\pdfpageattr{}\fi}
+\AddToHook{shipout/foreground}{%
+  \LS@testrot
+  \ifin@\put(562,-50){\rotatebox{90}{\normalsize\rmfamily\arabic{page}}}\fi}
+\AtBeginDocument{%
+  \let\LS@oddhead\@oddhead
+  \def\@oddhead{\LS@testrot\ifin@\begingroup\let\thepage\@empty\LS@oddhead\endgroup\else\LS@oddhead\fi}}
 \makeatother
 
 % Commands used by the manuscript.
@@ -736,6 +745,53 @@ $\mathfrak{K}_{1,2} = \mathfrak{K}_{1,2}$ & $\mathfrak{K}_{1,2} \to \mathfrak{K}
 \end{table*}
 \end{turnpage}
 
+\begin{turnpage}
+\begin{table*}
+\caption{Conformal algebra $(3+1)$ in the LFD limit ($\delta \to \pi/4$).}
+\label{tableLFD}
+\markrotatedpage
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\centering
+\makebox[\linewidth][c]{\hspace*{-20pt}%
+\begin{tabular}{>{\centering\arraybackslash}p{12.756pt}>{\centering\arraybackslash}p{29.592pt}>{\centering\arraybackslash}p{36.272pt}>{\centering\arraybackslash}p{31.155pt}>{\centering\arraybackslash}p{29.592pt}>{\centering\arraybackslash}p{36.272pt}>{\centering\arraybackslash}p{31.155pt}>{\centering\arraybackslash}p{54.221pt}>{\centering\arraybackslash}p{54.221pt}>{\centering\arraybackslash}p{41.421pt}>{\centering\arraybackslash}p{41.421pt}>{\centering\arraybackslash}p{53.835pt}>{\centering\arraybackslash}p{53.835pt}>{\centering\arraybackslash}p{60.513pt}>{\centering\arraybackslash}p{60.515pt}>{\centering\arraybackslash}p{18.001pt}}
+\toprule
+ & \boldmath{$\mathfrak{K}_{+}$} & \boldmath{$P_{+}$} & \boldmath{$D_{+}$} & \boldmath{$\mathfrak{K}_{-}$} & \boldmath{$P_{-}$} & \boldmath{$D_{-}$} & \boldmath{$P_{1}$} & \boldmath{$P_{2}$} & \boldmath{$\mathfrak{K}_{1}$} & \boldmath{$\mathfrak{K}_{2}$} & \boldmath{$F^{1}$} & \boldmath{$F^{2}$} & \boldmath{$E^{1}$} & \boldmath{$E^{2}$} & \boldmath{$J^{3}$} \\
+\midrule
+ \boldmath{$\mathfrak{K}_{+}$} & 0 & $-2i\sqrt{2}D_{+}$ & $-i\sqrt{2}\mathfrak{K}_{+}$ & 0 & 0 & 0 & $2iE^{1}$ & $2iE^{2}$ & 0 & 0 & $-i\mathfrak{K}_{1}$ & $-i\mathfrak{K}_{2}$ & 0 & 0 & 0 \\
+ \midrule
+  \boldmath{$P_{+}$} & $2i\sqrt{2}D_{+}$ & 0 & $i\sqrt{2}P_{+}$ & 0 & 0 & 0 & 0 & 0 & $2iF^{1}$ & $2iF^{2}$ & 0 & 0 & $-iP_{1}$ & $-iP_{2}$ & 0 \\
+ \midrule
+ \boldmath{$D_{+}$} & $i\sqrt{2}\mathfrak{K}_{+}$ & $-i\sqrt{2}P_{+}$ & 0 & 0 & 0 & 0 & $-i\frac{1}{\sqrt{2}}P_{1}$ & $-i\frac{1}{\sqrt{2}}P_{2}$ & $i\frac{1}{\sqrt{2}}\mathfrak{K}_{1}$ & $i\frac{1}{\sqrt{2}}\mathfrak{K}_{2}$ & $-i\frac{1}{\sqrt{2}}F^{1}$ & $-i\frac{1}{\sqrt{2}}F^{2}$ & $i\frac{1}{\sqrt{2}}E^{1}$ & $i\frac{1}{\sqrt{2}}E^{2}$ & 0 \\
+ \midrule
+  \boldmath{$\mathfrak{K}_{-}$} & 0 & 0 & 0 & 0 & $-2i\sqrt{2}D_{-}$ & $-i\sqrt{2}\mathfrak{K}_{-}$ & $2iF^{1}$ & $2iF^{2}$ & 0 & 0 & 0 & 0 & $-i\mathfrak{K}_{1}$ & $-i\mathfrak{K}_{2}$ & 0 \\
+ \midrule
+ \boldmath{$P_{-}$} & 0 & 0 & 0 & $2i\sqrt{2}D_{-}$ & 0 & $i\sqrt{2}P_{-}$ & 0 & 0 & $2iE^{1}$ & $2iE^{2}$ & $-iP_{1}$ & $-iP_{2}$ & 0 & 0 & 0 \\
+ \midrule
+ \boldmath{$D_{-}$} & 0 & 0 & 0 & $i\sqrt{2}\mathfrak{K}_{-}$ & $-i\sqrt{2}P_{-}$ & 0 & $-i\frac{1}{\sqrt{2}}P_{1}$ & $-i\frac{1}{\sqrt{2}}P_{2}$ & $i\frac{1}{\sqrt{2}}\mathfrak{K}_{1}$ & $i\frac{1}{\sqrt{2}}\mathfrak{K}_{2}$ & $i\frac{1}{\sqrt{2}}F^{1}$ & $i\frac{1}{\sqrt{2}}F^{2}$ & $-i\frac{1}{\sqrt{2}}E^{1}$ & $-i\frac{1}{\sqrt{2}}E^{2}$ & 0 \\
+ \midrule
+ \boldmath{$P_{1}$} & $-2iE^{1}$ & 0 & $i\frac{1}{\sqrt{2}}P_{1}$ & $-2iF^{1}$ & 0 & $i\frac{1}{\sqrt{2}}P_{1}$ & 0 & 0 & \binoppenalty=10000 $-i\sqrt{2}\allowbreak (D_{+}+D_{-})$ & $-2iJ^{3}$ & $-iP_{+}$ & 0 & $-iP_{-}$ & 0 & $-iP_{2}$ \\
+ \midrule
+ \boldmath{$P_{2}$} & $-2iE^{2}$ & 0 & $i\frac{1}{\sqrt{2}}P_{2}$ & $-2iF^{2}$ & 0 & $i\frac{1}{\sqrt{2}}P_{2}$ & 0 & 0 & $2iJ^{3}$ & \binoppenalty=10000 $-i\sqrt{2}\allowbreak (D_{+}+D_{-})$ & 0 & $-iP_{+}$ & 0 & $-iP_{-}$ & $iP_{1}$ \\
+ \midrule
+\boldmath{$\mathfrak{K}_{1}$} & 0 & $-2iF^{1}$ & $-i\frac{1}{\sqrt{2}}\mathfrak{K}_{1}$ & 0 & $-2iE^{1}$ & $-i\frac{1}{\sqrt{2}}\mathfrak{K}_{1}$ & \binoppenalty=10000 $i\sqrt{2}\allowbreak (D_{+}+D_{-})$ & $-2iJ^{3}$ & 0 & 0 & $-i\mathfrak{K}_{-}$ & 0 & $-i\mathfrak{K}_{+}$ & 0 & $-i\mathfrak{K}_{2}$ \\
+ \midrule
+ \boldmath{$\mathfrak{K}_{2}$} & 0 & $-2iF^{2}$ & $-i\frac{1}{\sqrt{2}}\mathfrak{K}_{2}$ & 0 & $-2iE^{2}$ & $-i\frac{1}{\sqrt{2}}\mathfrak{K}_{2}$ & $2iJ^{3}$ & \binoppenalty=10000 $i\sqrt{2}\allowbreak (D_{+}+D_{-})$ & 0 & 0 & 0 & $-i\mathfrak{K}_{-}$ & 0 & $-i\mathfrak{K}_{+}$ & $i\mathfrak{K}_{1}$ \\
+ \midrule
+ \boldmath{$F^{1}$} & $i\mathfrak{K}_{1}$ & 0 & $i\frac{1}{\sqrt{2}}F^{1}$ & 0 & $iP_{1}$ & $-i\frac{1}{\sqrt{2}}F^{1}$ & $iP_{+}$ & 0 & $i\mathfrak{K}_{-}$ & 0 & 0 & 0 & \binoppenalty=10000 $-i\frac{1}{\sqrt{2}}\allowbreak (D_{+}-D_{-})$ & $-iJ^{3}$ & $-iF^{2}$\\
+ \midrule
+ \boldmath{$F^{2}$} & $i\mathfrak{K}_{2}$ & 0 & $i\frac{1}{\sqrt{2}}F^{2}$ & 0 & $iP_{2}$ & $-i\frac{1}{\sqrt{2}}F^{2}$ & 0 & $iP_{+}$ & 0 & $i\mathfrak{K}_{-}$ & 0 & 0 & $iJ^{3}$ & \binoppenalty=10000 $-i\frac{1}{\sqrt{2}}\allowbreak (D_{+}-D_{-})$ & $iF^{1}$\\
+\midrule
+ \boldmath{$E^{1}$} & 0 & $iP_{1}$ & $-i\frac{1}{\sqrt{2}}E^{1}$ & $i\mathfrak{K}_{1}$ & 0 & $i\frac{1}{\sqrt{2}}E^{1}$ & $iP_{-}$ & 0 & $i\mathfrak{K}_{+}$ & 0 & \binoppenalty=10000 $i\frac{1}{\sqrt{2}}\allowbreak (D_{+}-D_{-})$ & $-iJ^{3}$ & 0 & 0 & $-iE^{2}$ \\
+ \midrule
+  \boldmath{$E^{2}$} & 0 & $iP_{2}$ & $-i\frac{1}{\sqrt{2}}E^{2}$ & $i\mathfrak{K}_{2}$ & 0 & $i\frac{1}{\sqrt{2}}E^{2}$ & 0 & $iP_{-}$ & 0 & $i\mathfrak{K}_{+}$ & $iJ^{3}$ & \binoppenalty=10000 $i\frac{1}{\sqrt{2}}\allowbreak (D_{+}-D_{-})$ & 0 & 0 & $iE^{1}$ \\
+ \midrule
+ \boldmath{$J^{3}$} & 0 & 0 & 0 & 0 & 0 & 0 & $iP_{2}$ & $-iP_{1}$ & $i\mathfrak{K}_{2}$ & $-i\mathfrak{K}_{1}$ & $iF^{2}$ & $-iF^{1}$ & $iE^{2}$ & $-iE^{1}$ & 0 \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+\end{turnpage}
+
 \section{\texorpdfstring{$6\times6$}{6x6} Projective Spacetime Representations}
 \label{sec:projectivespace}
 To characterize the individual properties of the 15 conformal generators, namely, which generators are kinematic or dynamic, we may correspond the projective spacetime representations 
@@ -793,53 +849,6 @@ where $(J_{{\hat{c}}{\hat{d}}})^{{\hat{a}}{\hat{b}}}=i(g_{\hat{c}}^{~~\hat{a}} g
     (J^3)^{\hat{a}}_{~\hat{b}}&&\equiv (J_{12})^{\hat{a}}_{~\hat{b}}~.
     \label{implicit6x6}
 \end{eqnarray}
-
-\begin{turnpage}
-\begin{table*}
-\caption{Conformal algebra $(3+1)$ in the LFD limit ($\delta \to \pi/4$).}
-\label{tableLFD}
-\markrotatedpage
-\footnotesize
-\setlength{\tabcolsep}{4pt}
-\centering
-\makebox[\linewidth][c]{\hspace*{-20pt}%
-\begin{tabular}{>{\centering\arraybackslash}p{12.756pt}>{\centering\arraybackslash}p{29.592pt}>{\centering\arraybackslash}p{36.272pt}>{\centering\arraybackslash}p{31.155pt}>{\centering\arraybackslash}p{29.592pt}>{\centering\arraybackslash}p{36.272pt}>{\centering\arraybackslash}p{31.155pt}>{\centering\arraybackslash}p{54.221pt}>{\centering\arraybackslash}p{54.221pt}>{\centering\arraybackslash}p{41.421pt}>{\centering\arraybackslash}p{41.421pt}>{\centering\arraybackslash}p{53.835pt}>{\centering\arraybackslash}p{53.835pt}>{\centering\arraybackslash}p{60.513pt}>{\centering\arraybackslash}p{60.515pt}>{\centering\arraybackslash}p{18.001pt}}
-\toprule
- & \boldmath{$\mathfrak{K}_{+}$} & \boldmath{$P_{+}$} & \boldmath{$D_{+}$} & \boldmath{$\mathfrak{K}_{-}$} & \boldmath{$P_{-}$} & \boldmath{$D_{-}$} & \boldmath{$P_{1}$} & \boldmath{$P_{2}$} & \boldmath{$\mathfrak{K}_{1}$} & \boldmath{$\mathfrak{K}_{2}$} & \boldmath{$F^{1}$} & \boldmath{$F^{2}$} & \boldmath{$E^{1}$} & \boldmath{$E^{2}$} & \boldmath{$J^{3}$} \\
-\midrule
- \boldmath{$\mathfrak{K}_{+}$} & 0 & $-2i\sqrt{2}D_{+}$ & $-i\sqrt{2}\mathfrak{K}_{+}$ & 0 & 0 & 0 & $2iE^{1}$ & $2iE^{2}$ & 0 & 0 & $-i\mathfrak{K}_{1}$ & $-i\mathfrak{K}_{2}$ & 0 & 0 & 0 \\
- \midrule
-  \boldmath{$P_{+}$} & $2i\sqrt{2}D_{+}$ & 0 & $i\sqrt{2}P_{+}$ & 0 & 0 & 0 & 0 & 0 & $2iF^{1}$ & $2iF^{2}$ & 0 & 0 & $-iP_{1}$ & $-iP_{2}$ & 0 \\
- \midrule
- \boldmath{$D_{+}$} & $i\sqrt{2}\mathfrak{K}_{+}$ & $-i\sqrt{2}P_{+}$ & 0 & 0 & 0 & 0 & $-i\frac{1}{\sqrt{2}}P_{1}$ & $-i\frac{1}{\sqrt{2}}P_{2}$ & $i\frac{1}{\sqrt{2}}\mathfrak{K}_{1}$ & $i\frac{1}{\sqrt{2}}\mathfrak{K}_{2}$ & $-i\frac{1}{\sqrt{2}}F^{1}$ & $-i\frac{1}{\sqrt{2}}F^{2}$ & $i\frac{1}{\sqrt{2}}E^{1}$ & $i\frac{1}{\sqrt{2}}E^{2}$ & 0 \\
- \midrule
-  \boldmath{$\mathfrak{K}_{-}$} & 0 & 0 & 0 & 0 & $-2i\sqrt{2}D_{-}$ & $-i\sqrt{2}\mathfrak{K}_{-}$ & $2iF^{1}$ & $2iF^{2}$ & 0 & 0 & 0 & 0 & $-i\mathfrak{K}_{1}$ & $-i\mathfrak{K}_{2}$ & 0 \\
- \midrule
- \boldmath{$P_{-}$} & 0 & 0 & 0 & $2i\sqrt{2}D_{-}$ & 0 & $i\sqrt{2}P_{-}$ & 0 & 0 & $2iE^{1}$ & $2iE^{2}$ & $-iP_{1}$ & $-iP_{2}$ & 0 & 0 & 0 \\
- \midrule
- \boldmath{$D_{-}$} & 0 & 0 & 0 & $i\sqrt{2}\mathfrak{K}_{-}$ & $-i\sqrt{2}P_{-}$ & 0 & $-i\frac{1}{\sqrt{2}}P_{1}$ & $-i\frac{1}{\sqrt{2}}P_{2}$ & $i\frac{1}{\sqrt{2}}\mathfrak{K}_{1}$ & $i\frac{1}{\sqrt{2}}\mathfrak{K}_{2}$ & $i\frac{1}{\sqrt{2}}F^{1}$ & $i\frac{1}{\sqrt{2}}F^{2}$ & $-i\frac{1}{\sqrt{2}}E^{1}$ & $-i\frac{1}{\sqrt{2}}E^{2}$ & 0 \\
- \midrule
- \boldmath{$P_{1}$} & $-2iE^{1}$ & 0 & $i\frac{1}{\sqrt{2}}P_{1}$ & $-2iF^{1}$ & 0 & $i\frac{1}{\sqrt{2}}P_{1}$ & 0 & 0 & \binoppenalty=10000 $-i\sqrt{2}\allowbreak (D_{+}+D_{-})$ & $-2iJ^{3}$ & $-iP_{+}$ & 0 & $-iP_{-}$ & 0 & $-iP_{2}$ \\
- \midrule
- \boldmath{$P_{2}$} & $-2iE^{2}$ & 0 & $i\frac{1}{\sqrt{2}}P_{2}$ & $-2iF^{2}$ & 0 & $i\frac{1}{\sqrt{2}}P_{2}$ & 0 & 0 & $2iJ^{3}$ & \binoppenalty=10000 $-i\sqrt{2}\allowbreak (D_{+}+D_{-})$ & 0 & $-iP_{+}$ & 0 & $-iP_{-}$ & $iP_{1}$ \\
- \midrule
-\boldmath{$\mathfrak{K}_{1}$} & 0 & $-2iF^{1}$ & $-i\frac{1}{\sqrt{2}}\mathfrak{K}_{1}$ & 0 & $-2iE^{1}$ & $-i\frac{1}{\sqrt{2}}\mathfrak{K}_{1}$ & \binoppenalty=10000 $i\sqrt{2}\allowbreak (D_{+}+D_{-})$ & $-2iJ^{3}$ & 0 & 0 & $-i\mathfrak{K}_{-}$ & 0 & $-i\mathfrak{K}_{+}$ & 0 & $-i\mathfrak{K}_{2}$ \\
- \midrule
- \boldmath{$\mathfrak{K}_{2}$} & 0 & $-2iF^{2}$ & $-i\frac{1}{\sqrt{2}}\mathfrak{K}_{2}$ & 0 & $-2iE^{2}$ & $-i\frac{1}{\sqrt{2}}\mathfrak{K}_{2}$ & $2iJ^{3}$ & \binoppenalty=10000 $i\sqrt{2}\allowbreak (D_{+}+D_{-})$ & 0 & 0 & 0 & $-i\mathfrak{K}_{-}$ & 0 & $-i\mathfrak{K}_{+}$ & $i\mathfrak{K}_{1}$ \\
- \midrule
- \boldmath{$F^{1}$} & $i\mathfrak{K}_{1}$ & 0 & $i\frac{1}{\sqrt{2}}F^{1}$ & 0 & $iP_{1}$ & $-i\frac{1}{\sqrt{2}}F^{1}$ & $iP_{+}$ & 0 & $i\mathfrak{K}_{-}$ & 0 & 0 & 0 & \binoppenalty=10000 $-i\frac{1}{\sqrt{2}}\allowbreak (D_{+}-D_{-})$ & $-iJ^{3}$ & $-iF^{2}$\\
- \midrule
- \boldmath{$F^{2}$} & $i\mathfrak{K}_{2}$ & 0 & $i\frac{1}{\sqrt{2}}F^{2}$ & 0 & $iP_{2}$ & $-i\frac{1}{\sqrt{2}}F^{2}$ & 0 & $iP_{+}$ & 0 & $i\mathfrak{K}_{-}$ & 0 & 0 & $iJ^{3}$ & \binoppenalty=10000 $-i\frac{1}{\sqrt{2}}\allowbreak (D_{+}-D_{-})$ & $iF^{1}$\\
-\midrule
- \boldmath{$E^{1}$} & 0 & $iP_{1}$ & $-i\frac{1}{\sqrt{2}}E^{1}$ & $i\mathfrak{K}_{1}$ & 0 & $i\frac{1}{\sqrt{2}}E^{1}$ & $iP_{-}$ & 0 & $i\mathfrak{K}_{+}$ & 0 & \binoppenalty=10000 $i\frac{1}{\sqrt{2}}\allowbreak (D_{+}-D_{-})$ & $-iJ^{3}$ & 0 & 0 & $-iE^{2}$ \\
- \midrule
-  \boldmath{$E^{2}$} & 0 & $iP_{2}$ & $-i\frac{1}{\sqrt{2}}E^{2}$ & $i\mathfrak{K}_{2}$ & 0 & $i\frac{1}{\sqrt{2}}E^{2}$ & 0 & $iP_{-}$ & 0 & $i\mathfrak{K}_{+}$ & $iJ^{3}$ & \binoppenalty=10000 $i\frac{1}{\sqrt{2}}\allowbreak (D_{+}-D_{-})$ & 0 & 0 & $iE^{1}$ \\
- \midrule
- \boldmath{$J^{3}$} & 0 & 0 & 0 & 0 & 0 & 0 & $iP_{2}$ & $-iP_{1}$ & $i\mathfrak{K}_{2}$ & $-i\mathfrak{K}_{1}$ & $iF^{2}$ & $-iF^{1}$ & $iE^{2}$ & $-iE^{1}$ & 0 \\
-\bottomrule
-\end{tabular}}
-\end{table*}
-\end{turnpage}
 
 The explicit $6\times6$ matrix representations are then given by
 \begin{widetext}
